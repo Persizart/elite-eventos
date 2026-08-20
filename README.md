@@ -113,7 +113,7 @@ Docker Compose
 PostgreSQL 16
 
 Estrutura do projeto
-
+```text
 elite-tickets/
 ├── backend/
 │   ├── prisma/
@@ -139,7 +139,7 @@ elite-tickets/
 │       └── services/
 ├── docker-compose.yml
 └── README.md
-
+```
 Pré-requisitos
 
 O ambiente utilizado durante o desenvolvimento foi:
@@ -184,13 +184,13 @@ Instale as dependências:
 npm install
 
 Crie um arquivo .env dentro de backend:
-
+```text
 DATABASE_URL="postgresql://elite:elite_dev@localhost:5432/elite_eventos?schema=public"
 PORT=3333
 JWT_SECRET="substitua-por-uma-chave-local"
 TMDB_API_KEY="sua-chave-da-tmdb"
 TICKET_SECRET="substitua-por-outra-chave-local"
-
+```
 Não utilize os valores acima como segredos de produção.
 
 Gere o Prisma Client:
@@ -470,7 +470,7 @@ Tratamento explícito dos principais estados de pagamento e validação
 Status
 
 O fluxo principal está implementado de ponta a ponta:
-
+```text
 Catálogo externo
       ↓
 Criação e publicação do evento
@@ -484,3 +484,4 @@ Emissão do ingresso
 QR Code / compartilhamento
       ↓
 Validação na portaria
+```
