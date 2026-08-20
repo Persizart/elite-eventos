@@ -13,3 +13,4 @@ backend/.agents/
 backend/.claude/
 backend/.windsurf/
 backend/skills-lock.json
+backend/src/generated/prisma/
