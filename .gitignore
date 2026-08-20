@@ -9,3 +9,7 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
+backend/skills-lock.json
