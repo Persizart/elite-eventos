@@ -245,31 +245,34 @@ Papel
 E-mail
 
 Senha
-
+```text
 Organizador
 
 organizador@eliteeventos.dev
 
 Dev@1234
-
+```
+```text
 Cliente 1
 
 cliente1@eliteeventos.dev
 
 Dev@1234
-
+```
+```text
 Cliente 2
 
 cliente2@eliteeventos.dev
 
 Dev@1234
-
+```
+```text
 Portaria
 
 portaria@eliteeventos.dev
 
 Dev@1234
-
+```
 O seed também inclui pelo menos um evento publicado com ingressos disponíveis.
 
 Fluxo sugerido para avaliação
