@@ -1,0 +1,36 @@
+.qr-scanner-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.qr-scanner {
+  width: min(100%, 640px);
+  max-width: 640px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0a0a0a;
+}
+
+.qr-scanner video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.qr-scanner img {
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .qr-scanner-wrapper {
+    padding: 8px;
+  }
+
+  .qr-scanner {
+    width: 100%;
+    max-width: 100%;
+  }
+}
