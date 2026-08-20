@@ -1,5 +1,9 @@
 Elite Eventos
 
+```text
+Deploy do site : https://elite-eventos.vercel.app
+```
+
 Plataforma full stack de eventos e ingressos desenvolvida para o Desafio Elite Dev 2026.
 
 O sistema permite que organizadores criem e publiquem eventos a partir de um catálogo externo, clientes reservem e comprem ingressos com pagamento simulado, e usuários de portaria validem ingressos por QR Code ou código manual.
