@@ -15,44 +15,18 @@ import {
 const eventRoutes = Router()
 
 // Rotas públicas
-eventRoutes.get(
-  "/",
-  listPublicEventsController,
-)
+eventRoutes.get("/", listPublicEventsController)
 
-eventRoutes.get(
-  "/mine",
-  authenticate,
-  authorizeRole("ORGANIZER"),
-  listOrganizerEventsController,
-)
+eventRoutes.get("/mine", authenticate, authorizeRole("ORGANIZER"), listOrganizerEventsController)
 
 // Rotas do organizador
-eventRoutes.post(
-  "/",
-  authenticate,
-  authorizeRole("ORGANIZER"),
-  createEventController,
-)
+eventRoutes.post("/", authenticate, authorizeRole("ORGANIZER"), createEventController)
 
-eventRoutes.patch(
-  "/:id",
-  authenticate,
-  authorizeRole("ORGANIZER"),
-  updateEventController,
-)
+eventRoutes.patch("/:id", authenticate, authorizeRole("ORGANIZER"), updateEventController)
 
-eventRoutes.patch(
-  "/:id/publish",
-  authenticate,
-  authorizeRole("ORGANIZER"),
-  publishEventController,
-)
+eventRoutes.patch("/:id/publish", authenticate, authorizeRole("ORGANIZER"), publishEventController)
 
 // Deixe esta rota por último
-eventRoutes.get(
-  "/:id",
-  getPublicEventController,
-)
+eventRoutes.get("/:id", getPublicEventController)
 
 export { eventRoutes }

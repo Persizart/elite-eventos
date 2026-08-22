@@ -4,25 +4,16 @@ import type { AuthenticatedRequest } from "../../middlewares/auth.middleware"
 
 import { validateTicketSchema } from "./gate.schemas"
 
-import {
-  GateEventNotFoundError,
-  validateTicket,
-} from "./gate.service"
+import { GateEventNotFoundError, validateTicket } from "./gate.service"
 
-export async function validateTicketController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function validateTicketController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
     })
   }
 
-  const parsed =
-    validateTicketSchema.safeParse(
-      req.body,
-    )
+  const parsed = validateTicketSchema.safeParse(req.body)
 
   if (!parsed.success) {
     return res.status(400).json({
@@ -32,17 +23,11 @@ export async function validateTicketController(
   }
 
   try {
-    const result = await validateTicket(
-      req.user.id,
-      parsed.data,
-    )
+    const result = await validateTicket(req.user.id, parsed.data)
 
     return res.status(200).json(result)
   } catch (error) {
-    if (
-      error instanceof
-      GateEventNotFoundError
-    ) {
+    if (error instanceof GateEventNotFoundError) {
       return res.status(404).json({
         message: error.message,
       })

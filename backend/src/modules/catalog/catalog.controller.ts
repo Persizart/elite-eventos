@@ -2,10 +2,7 @@ import type { Request, Response } from "express"
 
 import { searchCatalogMovies } from "./catalog.service"
 
-export async function searchMoviesController(
-  req: Request,
-  res: Response,
-) {
+export async function searchMoviesController(req: Request, res: Response) {
   const query = req.query.query
 
   if (typeof query !== "string") {

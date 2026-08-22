@@ -19,9 +19,7 @@ export interface EventDetails extends EventSummary {
   }
 }
 
-export async function getEvents(
-  search?: string,
-) {
+export async function getEvents(search?: string) {
   const response = await api.get<{
     events: EventSummary[]
   }>("/events", {
@@ -35,9 +33,7 @@ export async function getEvents(
   return response.data.events
 }
 
-export async function getEventById(
-  id: string,
-) {
+export async function getEventById(id: string) {
   const response = await api.get<{
     event: EventDetails
   }>(`/events/${id}`)

@@ -13,31 +13,13 @@ import {
 const ticketRoutes = Router()
 
 // Público: quem possui o link pode visualizar
-ticketRoutes.get(
-  "/shared/:shareToken",
-  getSharedTicketController,
-)
+ticketRoutes.get("/shared/:shareToken", getSharedTicketController)
 
 // Cliente autenticado
-ticketRoutes.get(
-  "/mine",
-  authenticate,
-  authorizeRole("CUSTOMER"),
-  listCustomerTicketsController,
-)
+ticketRoutes.get("/mine", authenticate, authorizeRole("CUSTOMER"), listCustomerTicketsController)
 
-ticketRoutes.post(
-  "/:id/share",
-  authenticate,
-  authorizeRole("CUSTOMER"),
-  createTicketShareController,
-)
+ticketRoutes.post("/:id/share", authenticate, authorizeRole("CUSTOMER"), createTicketShareController)
 
-ticketRoutes.get(
-  "/:id",
-  authenticate,
-  authorizeRole("CUSTOMER"),
-  getCustomerTicketController,
-)
+ticketRoutes.get("/:id", authenticate, authorizeRole("CUSTOMER"), getCustomerTicketController)
 
 export { ticketRoutes }

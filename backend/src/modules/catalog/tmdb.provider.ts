@@ -34,9 +34,7 @@ export async function searchMovies(query: string) {
     include_adult: "false",
   })
 
-  const response = await fetch(
-    `${TMDB_BASE_URL}/search/movie?${params.toString()}`,
-  )
+  const response = await fetch(`${TMDB_BASE_URL}/search/movie?${params.toString()}`)
 
   if (!response.ok) {
     throw new Error(`Erro ao consultar TMDb: ${response.status}`)
@@ -48,9 +46,7 @@ export async function searchMovies(query: string) {
     externalId: String(movie.id),
     title: movie.title,
     description: movie.overview,
-    posterUrl: movie.poster_path
-      ? `${TMDB_IMAGE_URL}${movie.poster_path}`
-      : null,
+    posterUrl: movie.poster_path ? `${TMDB_IMAGE_URL}${movie.poster_path}` : null,
     releaseDate: movie.release_date || null,
     source: "TMDB" as const,
   }))
@@ -62,9 +58,7 @@ export async function getMovieById(externalId: string) {
     language: "pt-BR",
   })
 
-  const response = await fetch(
-    `${TMDB_BASE_URL}/movie/${externalId}?${params.toString()}`,
-  )
+  const response = await fetch(`${TMDB_BASE_URL}/movie/${externalId}?${params.toString()}`)
 
   if (!response.ok) {
     if (response.status === 404) {
@@ -80,9 +74,7 @@ export async function getMovieById(externalId: string) {
     externalId: String(movie.id),
     title: movie.title,
     description: movie.overview,
-    posterUrl: movie.poster_path
-      ? `${TMDB_IMAGE_URL}${movie.poster_path}`
-      : null,
+    posterUrl: movie.poster_path ? `${TMDB_IMAGE_URL}${movie.poster_path}` : null,
     releaseDate: movie.release_date || null,
     source: "TMDB" as const,
   }

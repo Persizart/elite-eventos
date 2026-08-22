@@ -86,14 +86,13 @@
   inset: 0;
   z-index: -2;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.92) 0%,
-      rgba(0, 0, 0, 0.82) 33%,
-      rgba(0, 0, 0, 0.55) 66%,
-      rgba(0, 0, 0, 0.64) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.82) 33%,
+    rgba(0, 0, 0, 0.55) 66%,
+    rgba(0, 0, 0, 0.64) 100%
+  );
 }
 
 .event-detail-hero__inner {
@@ -105,10 +104,7 @@
   align-items: center;
   gap: 68px;
 
-  width: min(
-    calc(100% - 64px),
-    1320px
-  );
+  width: min(calc(100% - 64px), 1320px);
 
   min-height: 445px;
   margin: 0 auto;
@@ -135,11 +131,7 @@
 
   color: #ffffff;
 
-  font-size: clamp(
-    38px,
-    4vw,
-    56px
-  );
+  font-size: clamp(38px, 4vw, 56px);
 
   line-height: 1;
   letter-spacing: -0.045em;
@@ -190,9 +182,7 @@
   font-size: 13px;
 }
 
-.event-detail-shell
-main.event-detail-page
-button.event-share-button {
+.event-detail-shell main.event-detail-page button.event-share-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -217,9 +207,7 @@ button.event-share-button {
     border-color 140ms ease;
 }
 
-.event-detail-shell
-main.event-detail-page
-button.event-share-button:hover {
+.event-detail-shell main.event-detail-page button.event-share-button:hover {
   color: #ffffff;
   background: rgba(18, 131, 255, 0.14);
   border-color: #3c9bff;
@@ -270,9 +258,7 @@ button.event-share-button:hover {
 
   border-radius: 7px;
 
-  box-shadow:
-    0 12px 38px
-    rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.35);
 
   image-rendering: auto;
 }
@@ -302,10 +288,7 @@ button.event-share-button:hover {
   align-items: start;
   gap: 90px;
 
-  width: min(
-    calc(100% - 64px),
-    1220px
-  );
+  width: min(calc(100% - 64px), 1220px);
 
   margin: 0 auto;
   padding: 48px 0 52px;
@@ -349,9 +332,7 @@ button.event-share-button:hover {
   border: 1px solid #dfe3e8;
   border-radius: 7px;
 
-  box-shadow:
-    0 6px 22px
-    rgba(26, 35, 48, 0.05);
+  box-shadow: 0 6px 22px rgba(26, 35, 48, 0.05);
 }
 
 .event-ticket-box__title {
@@ -423,8 +404,7 @@ button.event-share-button:hover {
 
   text-decoration: none;
 
-  transition:
-    background 140ms ease;
+  transition: background 140ms ease;
 }
 
 .event-buy-button:hover {
@@ -490,10 +470,7 @@ button.event-share-button:hover {
 }
 
 .event-date-section__inner {
-  width: min(
-    calc(100% - 64px),
-    1220px
-  );
+  width: min(calc(100% - 64px), 1220px);
 
   margin: 0 auto;
 }
@@ -569,10 +546,7 @@ button.event-share-button:hover {
 }
 
 .event-detail-shell main.event-detail-state {
-  width: min(
-    calc(100% - 40px),
-    850px
-  ) !important;
+  width: min(calc(100% - 40px), 850px) !important;
 
   margin: 0 auto !important;
   padding: 70px 0 !important;
@@ -618,9 +592,7 @@ button.event-share-button:hover {
   text-decoration: none;
 }
 
-@media (
-  max-width: 1000px
-) {
+@media (max-width: 1000px) {
   .event-detail-hero__inner {
     grid-template-columns:
       minmax(280px, 0.8fr)
@@ -638,9 +610,7 @@ button.event-share-button:hover {
   }
 }
 
-@media (
-  max-width: 760px
-) {
+@media (max-width: 760px) {
   .event-detail-hero {
     min-height: auto;
   }
@@ -664,7 +634,6 @@ button.event-share-button:hover {
 
   .event-detail-hero__media {
     order: 1;
-
 
     height: 300px;
     aspect-ratio: auto;
@@ -697,9 +666,7 @@ button.event-share-button:hover {
   }
 }
 
-@media (
-  max-width: 480px
-) {
+@media (max-width: 480px) {
   .event-detail-hero__media {
     height: 250px;
   }

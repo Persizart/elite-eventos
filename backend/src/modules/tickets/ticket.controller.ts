@@ -1,25 +1,12 @@
-import type {
-  Request,
-  Response,
-} from "express"
+import type { Request, Response } from "express"
 
 import type { AuthenticatedRequest } from "../../middlewares/auth.middleware"
 
-import {
-  getCustomerTicket,
-  listCustomerTickets,
-  TicketNotFoundError,
-} from "./ticket.service"
+import { getCustomerTicket, listCustomerTickets, TicketNotFoundError } from "./ticket.service"
 
-import {
-  createTicketShareLink,
-  getSharedTicket,
-  SharedTicketNotFoundError,
-} from "./share.service"
+import { createTicketShareLink, getSharedTicket, SharedTicketNotFoundError } from "./share.service"
 
-function getRouteParam(
-  param: string | string[] | undefined,
-): string | undefined {
+function getRouteParam(param: string | string[] | undefined): string | undefined {
   if (Array.isArray(param)) {
     return param[0]
   }
@@ -27,10 +14,7 @@ function getRouteParam(
   return param
 }
 
-export async function listCustomerTicketsController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function listCustomerTicketsController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
@@ -38,8 +22,7 @@ export async function listCustomerTicketsController(
   }
 
   try {
-    const tickets =
-      await listCustomerTickets(req.user.id)
+    const tickets = await listCustomerTickets(req.user.id)
 
     return res.status(200).json({
       tickets,
@@ -53,19 +36,14 @@ export async function listCustomerTicketsController(
   }
 }
 
-export async function getCustomerTicketController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function getCustomerTicketController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
     })
   }
 
-  const ticketId = getRouteParam(
-    req.params.id,
-  )
+  const ticketId = getRouteParam(req.params.id)
 
   if (!ticketId) {
     return res.status(400).json({
@@ -74,11 +52,7 @@ export async function getCustomerTicketController(
   }
 
   try {
-    const ticket =
-      await getCustomerTicket(
-        req.user.id,
-        ticketId,
-      )
+    const ticket = await getCustomerTicket(req.user.id, ticketId)
 
     return res.status(200).json({
       ticket,
@@ -98,19 +72,14 @@ export async function getCustomerTicketController(
   }
 }
 
-export async function createTicketShareController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function createTicketShareController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
     })
   }
 
-  const ticketId = getRouteParam(
-    req.params.id,
-  )
+  const ticketId = getRouteParam(req.params.id)
 
   if (!ticketId) {
     return res.status(400).json({
@@ -119,25 +88,17 @@ export async function createTicketShareController(
   }
 
   try {
-    const result =
-      await createTicketShareLink(
-        req.user.id,
-        ticketId,
-      )
+    const result = await createTicketShareLink(req.user.id, ticketId)
 
     return res.status(200).json({
-      message:
-        "Link de compartilhamento gerado com sucesso",
+      message: "Link de compartilhamento gerado com sucesso",
 
       shareToken: result.shareToken,
 
       path: `/shared-tickets/${result.shareToken}`,
     })
   } catch (error) {
-    if (
-      error instanceof
-      SharedTicketNotFoundError
-    ) {
+    if (error instanceof SharedTicketNotFoundError) {
       return res.status(404).json({
         message: error.message,
       })
@@ -151,33 +112,23 @@ export async function createTicketShareController(
   }
 }
 
-export async function getSharedTicketController(
-  req: Request,
-  res: Response,
-) {
-  const shareToken = getRouteParam(
-    req.params.shareToken,
-  )
+export async function getSharedTicketController(req: Request, res: Response) {
+  const shareToken = getRouteParam(req.params.shareToken)
 
   if (!shareToken) {
     return res.status(400).json({
-      message:
-        "Token de compartilhamento não informado",
+      message: "Token de compartilhamento não informado",
     })
   }
 
   try {
-    const ticket =
-      await getSharedTicket(shareToken)
+    const ticket = await getSharedTicket(shareToken)
 
     return res.status(200).json({
       ticket,
     })
   } catch (error) {
-    if (
-      error instanceof
-      SharedTicketNotFoundError
-    ) {
+    if (error instanceof SharedTicketNotFoundError) {
       return res.status(404).json({
         message: error.message,
       })

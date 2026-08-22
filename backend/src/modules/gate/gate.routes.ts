@@ -7,11 +7,6 @@ import { validateTicketController } from "./gate.controller"
 
 const gateRoutes = Router()
 
-gateRoutes.post(
-  "/validate",
-  authenticate,
-  authorizeRole("GATE"),
-  validateTicketController,
-)
+gateRoutes.post("/validate", authenticate, authorizeRole("GATE"), validateTicketController)
 
 export { gateRoutes }

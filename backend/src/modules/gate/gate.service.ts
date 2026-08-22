@@ -1,8 +1,4 @@
-import {
-  EventStatus,
-  TicketStatus,
-  ValidationResult,
-} from "../../generated/prisma/client"
+import { EventStatus, TicketStatus, ValidationResult } from "../../generated/prisma/client"
 
 import { prisma } from "../../lib/prisma"
 import { hashValidationToken } from "../../lib/ticket-security"
@@ -16,16 +12,11 @@ export class GateEventNotFoundError extends Error {
   }
 }
 
-function normalizeManualCode(
-  code: string,
-) {
+function normalizeManualCode(code: string) {
   return code.trim().toUpperCase()
 }
 
-export async function validateTicket(
-  gateUserId: string,
-  input: ValidateTicketInput,
-) {
+export async function validateTicket(gateUserId: string, input: ValidateTicketInput) {
   const event = await prisma.event.findFirst({
     where: {
       id: input.eventId,
@@ -48,9 +39,7 @@ export async function validateTicket(
   let ticket = null
 
   if (input.validationToken) {
-    const tokenHash = hashValidationToken(
-      input.validationToken,
-    )
+    const tokenHash = hashValidationToken(input.validationToken)
 
     ticket = await prisma.ticket.findUnique({
       where: {
@@ -71,9 +60,7 @@ export async function validateTicket(
   if (input.manualCode) {
     ticket = await prisma.ticket.findUnique({
       where: {
-        manualCode: normalizeManualCode(
-          input.manualCode,
-        ),
+        manualCode: normalizeManualCode(input.manualCode),
       },
 
       include: {
@@ -130,8 +117,7 @@ export async function validateTicket(
         ticketId: ticket.id,
         eventId: event.id,
         gateUserId,
-        result:
-          ValidationResult.ALREADY_USED,
+        result: ValidationResult.ALREADY_USED,
       },
     })
 
@@ -165,33 +151,28 @@ export async function validateTicket(
   return prisma.$transaction(async (tx) => {
     const now = new Date()
 
-    const updated =
-      await tx.ticket.updateMany({
+    const updated = await tx.ticket.updateMany({
+      where: {
+        id: ticket.id,
+        eventId: event.id,
+        status: TicketStatus.VALID,
+      },
+
+      data: {
+        status: TicketStatus.USED,
+        usedAt: now,
+      },
+    })
+
+    if (updated.count !== 1) {
+      const currentTicket = await tx.ticket.findUnique({
         where: {
           id: ticket.id,
-          eventId: event.id,
-          status: TicketStatus.VALID,
-        },
-
-        data: {
-          status: TicketStatus.USED,
-          usedAt: now,
         },
       })
 
-    if (updated.count !== 1) {
-      const currentTicket =
-        await tx.ticket.findUnique({
-          where: {
-            id: ticket.id,
-          },
-        })
-
       const result =
-        currentTicket?.status ===
-        TicketStatus.USED
-          ? ValidationResult.ALREADY_USED
-          : ValidationResult.INVALID
+        currentTicket?.status === TicketStatus.USED ? ValidationResult.ALREADY_USED : ValidationResult.INVALID
 
       await tx.ticketValidation.create({
         data: {
@@ -202,10 +183,7 @@ export async function validateTicket(
         },
       })
 
-      if (
-        result ===
-        ValidationResult.ALREADY_USED
-      ) {
+      if (result === ValidationResult.ALREADY_USED) {
         return {
           result: "ALREADY_USED" as const,
           message: "Ingresso já utilizado",

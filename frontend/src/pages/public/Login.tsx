@@ -1,44 +1,25 @@
-import {
-  useEffect,
-  useState,
-} from "react"
+import { useEffect, useState } from "react"
 
-import type {
-  FormEvent,
-} from "react"
+import type { FormEvent } from "react"
 
 import axios from "axios"
 
-import {
-  Link,
-  useNavigate,
-} from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
-import {
-  getStoredUser,
-  login,
-} from "../../services/auth.service"
+import { getStoredUser, login } from "../../services/auth.service"
 
 import "./Login.css"
 
-function getRedirectPath(
-  role?: string,
-) {
-  if (
-    role === "ORGANIZER"
-  ) {
+function getRedirectPath(role?: string) {
+  if (role === "ORGANIZER") {
     return "/organizer"
   }
 
-  if (
-    role === "CUSTOMER"
-  ) {
+  if (role === "CUSTOMER") {
     return "/events"
   }
 
-  if (
-    role === "GATE"
-  ) {
+  if (role === "GATE") {
     return "/gate"
   }
 
@@ -46,87 +27,43 @@ function getRedirectPath(
 }
 
 export function Login() {
-  const navigate =
-    useNavigate()
+  const navigate = useNavigate()
 
-  const [
-    email,
-    setEmail,
-  ] =
-    useState("")
+  const [email, setEmail] = useState("")
 
-  const [
-    password,
-    setPassword,
-  ] =
-    useState("")
+  const [password, setPassword] = useState("")
 
-  const [
-    loading,
-    setLoading,
-  ] =
-    useState(false)
+  const [loading, setLoading] = useState(false)
 
-  const [
-    error,
-    setError,
-  ] =
-    useState("")
+  const [error, setError] = useState("")
 
   useEffect(() => {
-    const user =
-      getStoredUser()
+    const user = getStoredUser()
 
     if (user) {
-      navigate(
-        getRedirectPath(
-          user.role,
-        ),
-        {
-          replace: true,
-        },
-      )
+      navigate(getRedirectPath(user.role), {
+        replace: true,
+      })
     }
   }, [navigate])
 
-  async function handleSubmit(
-    event: FormEvent,
-  ) {
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault()
 
     setLoading(true)
     setError("")
 
     try {
-      const result =
-        await login(
-          email,
-          password,
-        )
+      const result = await login(email, password)
 
-      navigate(
-        getRedirectPath(
-          result.user.role,
-        ),
-        {
-          replace: true,
-        },
-      )
+      navigate(getRedirectPath(result.user.role), {
+        replace: true,
+      })
     } catch (error) {
-      if (
-        axios.isAxiosError(
-          error,
-        )
-      ) {
-        setError(
-          error.response?.data
-            ?.message ??
-            "Não foi possível entrar.",
-        )
+      if (axios.isAxiosError(error)) {
+        setError(error.response?.data?.message ?? "Não foi possível entrar.")
       } else {
-        setError(
-          "Não foi possível entrar.",
-        )
+        setError("Não foi possível entrar.")
       }
     } finally {
       setLoading(false)
@@ -137,17 +74,10 @@ export function Login() {
     <div className="login-page">
       <header className="login-topbar">
         <div className="login-topbar__inner">
-          <Link
-            to="/events"
-            className="brand brand--large"
-          >
-            <span className="brand__mark">
-              E
-            </span>
+          <Link to="/events" className="brand brand--large">
+            <span className="brand__mark">E</span>
 
-            <span className="brand__name">
-              Elite Eventos
-            </span>
+            <span className="brand__name">Elite Eventos</span>
           </Link>
         </div>
       </header>
@@ -155,10 +85,7 @@ export function Login() {
       <section className="login-stage">
         <div className="login-card">
           <div className="login-card__icon">
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 1 8 6 8-6"
                 fill="none"
@@ -171,114 +98,61 @@ export function Login() {
           </div>
 
           <div className="login-card__body">
-            <h1>
-              Entrar na sua conta
-            </h1>
+            <h1>Entrar na sua conta</h1>
 
-            <p>
-              Use seu e-mail e senha
-              para acessar o Elite
-              Eventos.
-            </p>
+            <p>Use seu e-mail e senha para acessar o Elite Eventos.</p>
 
-            <form
-              onSubmit={
-                handleSubmit
-              }
-              className="login-form"
-            >
+            <form onSubmit={handleSubmit} className="login-form">
               <div>
-                <label
-                  htmlFor="email"
-                >
-                  E-mail
-                </label>
+                <label htmlFor="email">E-mail</label>
 
                 <input
                   id="email"
                   type="email"
                   placeholder="Digite seu e-mail"
                   value={email}
-                  onChange={(
-                    event,
-                  ) =>
-                    setEmail(
-                      event.target
-                        .value,
-                    )
-                  }
+                  onChange={(event) => setEmail(event.target.value)}
                   autoComplete="email"
                   required
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="password"
-                >
-                  Senha
-                </label>
+                <label htmlFor="password">Senha</label>
 
                 <input
                   id="password"
                   type="password"
                   placeholder="Digite sua senha"
-                  value={
-                    password
-                  }
-                  onChange={(
-                    event,
-                  ) =>
-                    setPassword(
-                      event.target
-                        .value,
-                    )
-                  }
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   autoComplete="current-password"
                   required
                 />
               </div>
 
               {error && (
-                <div
-                  className="login-form__error"
-                  role="alert"
-                >
+                <div className="login-form__error" role="alert">
                   {error}
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={
-                  loading
-                }
-              >
-                {loading
-                  ? "Entrando..."
-                  : "Continuar"}
+              <button type="submit" disabled={loading}>
+                {loading ? "Entrando..." : "Continuar"}
               </button>
             </form>
 
             <div className="login-register">
-              <span>
-                Ainda não tem uma conta?
-              </span>
+              <span>Ainda não tem uma conta?</span>
 
-              <Link to="/register">
-                Cadastre-se
-              </Link>
+              <Link to="/register">Cadastre-se</Link>
             </div>
           </div>
 
           <div className="login-card__footer">
-            <span>
-              Prefere voltar?
-            </span>
+            <span>Prefere voltar?</span>
 
-            <Link to="/events">
-              Ver eventos
-            </Link>
+            <Link to="/events">Ver eventos</Link>
           </div>
         </div>
       </section>

@@ -16,10 +16,7 @@ function generateShareToken() {
   return randomBytes(32).toString("base64url")
 }
 
-export async function createTicketShareLink(
-  customerId: string,
-  ticketId: string,
-) {
+export async function createTicketShareLink(customerId: string, ticketId: string) {
   const ticket = await prisma.ticket.findFirst({
     where: {
       id: ticketId,
@@ -54,9 +51,7 @@ export async function createTicketShareLink(
   }
 }
 
-export async function getSharedTicket(
-  shareToken: string,
-) {
+export async function getSharedTicket(shareToken: string) {
   const ticket = await prisma.ticket.findUnique({
     where: {
       shareToken,
@@ -86,12 +81,9 @@ export async function getSharedTicket(
     throw new SharedTicketNotFoundError()
   }
 
-  const validationToken = createValidationToken(
-    ticket.id,
-  )
+  const validationToken = createValidationToken(ticket.id)
 
-  const qrCodeDataUrl =
-    await generateQRCode(validationToken)
+  const qrCodeDataUrl = await generateQRCode(validationToken)
 
   return {
     ...ticket,

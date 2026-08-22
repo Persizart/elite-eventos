@@ -1,36 +1,15 @@
-import {
-  Router,
-} from "express"
+import { Router } from "express"
 
-import {
-  authenticate,
-} from "../../middlewares/auth.middleware"
+import { authenticate } from "../../middlewares/auth.middleware"
 
-import {
-  loginController,
-  meController,
-  registerController,
-} from "./auth.controller"
+import { loginController, meController, registerController } from "./auth.controller"
 
-const authRoutes =
-  Router()
+const authRoutes = Router()
 
-authRoutes.post(
-  "/login",
-  loginController,
-)
+authRoutes.post("/login", loginController)
 
-authRoutes.post(
-  "/register",
-  registerController,
-)
+authRoutes.post("/register", registerController)
 
-authRoutes.get(
-  "/me",
-  authenticate,
-  meController,
-)
+authRoutes.get("/me", authenticate, meController)
 
-export {
-  authRoutes,
-}
+export { authRoutes }

@@ -1,13 +1,6 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-} from "react"
+import { useEffect, useId, useRef } from "react"
 
-import {
-  Html5Qrcode,
-  Html5QrcodeSupportedFormats,
-} from "html5-qrcode"
+import { Html5Qrcode, Html5QrcodeSupportedFormats } from "html5-qrcode"
 
 import "./QRScanner.css"
 
@@ -16,58 +9,39 @@ interface QRScannerProps {
   disabled?: boolean
 }
 
-export function QRScanner({
-  onScan,
-  disabled = false,
-}: QRScannerProps) {
-  const scannerId =
-    useId().replace(/:/g, "")
+export function QRScanner({ onScan, disabled = false }: QRScannerProps) {
+  const scannerId = useId().replace(/:/g, "")
 
-  const scannerRef =
-    useRef<Html5Qrcode | null>(null)
+  const scannerRef = useRef<Html5Qrcode | null>(null)
 
-  const alreadyRead =
-    useRef(false)
+  const alreadyRead = useRef(false)
 
   useEffect(() => {
     if (disabled) {
       return
     }
 
-    const scanner = new Html5Qrcode(
-      scannerId,
-      {
-        formatsToSupport: [
-          Html5QrcodeSupportedFormats.QR_CODE,
-        ],
-        verbose: false,
-      },
-    )
+    const scanner = new Html5Qrcode(scannerId, {
+      formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
+      verbose: false,
+    })
 
     scannerRef.current = scanner
     alreadyRead.current = false
 
     async function start() {
       try {
-        const cameras =
-          await Html5Qrcode.getCameras()
+        const cameras = await Html5Qrcode.getCameras()
 
         if (cameras.length === 0) {
-          throw new Error(
-            "Nenhuma câmera encontrada",
-          )
+          throw new Error("Nenhuma câmera encontrada")
         }
 
         const camera =
           cameras.find((item) => {
-            const name =
-              item.label.toLowerCase()
+            const name = item.label.toLowerCase()
 
-            return (
-              name.includes("back") ||
-              name.includes("rear") ||
-              name.includes("traseira")
-            )
+            return name.includes("back") || name.includes("rear") || name.includes("traseira")
           }) ?? cameras[0]
 
         await scanner.start(
@@ -76,16 +50,8 @@ export function QRScanner({
           {
             fps: 15,
 
-            qrbox: (
-              viewfinderWidth,
-              viewfinderHeight,
-            ) => {
-              const size = Math.floor(
-                Math.min(
-                  viewfinderWidth,
-                  viewfinderHeight,
-                ) * 0.65,
-              )
+            qrbox: (viewfinderWidth, viewfinderHeight) => {
+              const size = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.65)
 
               return {
                 width: size,
@@ -105,11 +71,6 @@ export function QRScanner({
 
             alreadyRead.current = true
 
-            console.log(
-              "QR detectado:",
-              decodedText,
-            )
-
             if (scanner.isScanning) {
               await scanner.stop()
             }
@@ -117,46 +78,29 @@ export function QRScanner({
             onScan(decodedText)
           },
 
-          () => {
-            // É normal falhar várias vezes
-            // enquanto procura um QR.
-          },
+          () => {},
         )
       } catch (error) {
-        console.error(
-          "Erro no scanner:",
-          error,
-        )
+        console.error("Erro no scanner:", error)
       }
     }
 
     void start()
 
     return () => {
-      const current =
-        scannerRef.current
+      const current = scannerRef.current
 
-      if (
-        current &&
-        current.isScanning
-      ) {
+      if (current && current.isScanning) {
         void current.stop()
       }
 
       scannerRef.current = null
     }
-  }, [
-    disabled,
-    onScan,
-    scannerId,
-  ])
+  }, [disabled, onScan, scannerId])
 
   return (
     <div className="qr-scanner-wrapper">
-      <div
-        id={scannerId}
-        className="qr-scanner"
-      />
+      <div id={scannerId} className="qr-scanner" />
     </div>
   )
 }

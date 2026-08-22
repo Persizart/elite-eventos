@@ -9,15 +9,22 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
+    "prisma:generate": "prisma generate",
     "start": "node dist/server.js",
+    "lint": "oxlint src tests --deny-warnings",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests",
     "typecheck": "tsc --noEmit",
     "test": "node --require ./tests/windows-userinfo-workaround.cjs --import tsx --test --test-concurrency=1 tests/*.test.ts",
-    "quality": "npm run typecheck && npm test && npm run build"
+    "quality": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "overrides": {
+    "deepmerge-ts": "8.0.2"
+  },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
@@ -38,6 +45,8 @@
     "@types/node": "^26.2.0",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
+    "oxlint": "^1.79.0",
+    "prettier": "^3.9.6",
     "prisma": "^7.9.1",
     "tsx": "^4.23.12",
     "typescript": "^7.0.2"

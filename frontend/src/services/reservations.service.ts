@@ -18,10 +18,7 @@ export interface Reservation {
   }
 }
 
-export async function createReservation(
-  eventId: string,
-  quantity: number,
-) {
+export async function createReservation(eventId: string, quantity: number) {
   const response = await api.post<{
     message: string
     reservation: Reservation

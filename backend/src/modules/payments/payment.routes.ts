@@ -7,11 +7,6 @@ import { processPaymentController } from "./payment.controller"
 
 const paymentRoutes = Router()
 
-paymentRoutes.post(
-  "/:id/payment",
-  authenticate,
-  authorizeRole("CUSTOMER"),
-  processPaymentController,
-)
+paymentRoutes.post("/:id/payment", authenticate, authorizeRole("CUSTOMER"), processPaymentController)
 
 export { paymentRoutes }

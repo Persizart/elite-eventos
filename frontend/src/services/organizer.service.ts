@@ -1,10 +1,6 @@
 import { api } from "./api"
 
-export type OrganizerEventStatus =
-  | "DRAFT"
-  | "PUBLISHED"
-  | "CANCELLED"
-  | "FINISHED"
+export type OrganizerEventStatus = "DRAFT" | "PUBLISHED" | "CANCELLED" | "FINISHED"
 
 export interface OrganizerEvent {
   id: string
@@ -57,9 +53,7 @@ export async function getOrganizerEvents() {
   return response.data.events
 }
 
-export async function createOrganizerEvent(
-  payload: CreateEventPayload,
-) {
+export async function createOrganizerEvent(payload: CreateEventPayload) {
   const response = await api.post<{
     event: OrganizerEvent
   }>("/events", payload)
@@ -67,10 +61,7 @@ export async function createOrganizerEvent(
   return response.data.event
 }
 
-export async function updateOrganizerEvent(
-  id: string,
-  payload: UpdateEventPayload,
-) {
+export async function updateOrganizerEvent(id: string, payload: UpdateEventPayload) {
   const response = await api.patch<{
     event: OrganizerEvent
   }>(`/events/${id}`, payload)
@@ -78,9 +69,7 @@ export async function updateOrganizerEvent(
   return response.data.event
 }
 
-export async function publishOrganizerEvent(
-  id: string,
-) {
+export async function publishOrganizerEvent(id: string) {
   const response = await api.patch<{
     message: string
     event: OrganizerEvent

@@ -1,655 +1,265 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react"
+import { useEffect, useMemo, useState } from "react"
+import type { ChangeEvent, FormEvent } from "react"
+import { Link, useSearchParams } from "react-router-dom"
 
-import type {
-  ChangeEvent,
-  FormEvent,
-} from "react"
-
-import {
-  Link,
-  useSearchParams,
-} from "react-router-dom"
-
-import {
-  FeaturedCarousel,
-} from "../../components/events/FeaturedCarousel"
-
-import {
-  LocationPicker,
-  parseEventLocation,
-} from "../../components/events/LocationPicker"
-
-import {
-  SiteHeader,
-} from "../../components/layout/SiteHeader"
-
-import {
-  getEvents,
-} from "../../services/events.service"
-
-import type {
-  EventSummary,
-} from "../../services/events.service"
-
+import { FeaturedCarousel } from "../../components/events/FeaturedCarousel"
+import { LocationPicker, parseEventLocation } from "../../components/events/LocationPicker"
+import { SiteHeader } from "../../components/layout/SiteHeader"
+import { getEvents } from "../../services/events.service"
+import type { EventSummary } from "../../services/events.service"
+import { formatPrice, formatTime, getHighQualityImage } from "../../utils/formatters"
 import "./Events.css"
 
-function getHighQualityImage(
-  url: string | null,
-) {
-  if (!url) {
-    return null
-  }
+const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "short" })
+const weekdayFormatter = new Intl.DateTimeFormat("pt-BR", { weekday: "short" })
 
-  if (
-    url.includes(
-      "image.tmdb.org/t/p/",
-    )
-  ) {
-    return url.replace(
-      /\/t\/p\/[^/]+\//,
-      "/t/p/original/",
-    )
+function getDateParts(value: string) {
+  const date = new Date(value)
+  return {
+    day: String(date.getDate()).padStart(2, "0"),
+    month: monthFormatter.format(date).replace(".", "").toUpperCase(),
+    weekday: weekdayFormatter.format(date).replace(".", "").toUpperCase(),
   }
-
-  return url
 }
 
-function formatDate(
-  value: string,
-) {
-  const date =
-    new Date(value)
-
-  const weekday =
-    new Intl.DateTimeFormat(
-      "pt-BR",
-      {
-        weekday: "short",
-      },
-    )
-      .format(date)
-      .replace(".", "")
-
-  const day =
-    new Intl.DateTimeFormat(
-      "pt-BR",
-      {
-        day: "2-digit",
-      },
-    ).format(date)
-
-  const month =
-    new Intl.DateTimeFormat(
-      "pt-BR",
-      {
-        month: "short",
-      },
-    )
-      .format(date)
-      .replace(".", "")
-
-  const time =
-    new Intl.DateTimeFormat(
-      "pt-BR",
-      {
-        hour: "2-digit",
-        minute: "2-digit",
-      },
-    ).format(date)
-
-  return `${weekday}, ${day} de ${month} às ${time}`
-}
-
-function formatPrice(
-  value: string,
-) {
-  return Number(
-    value,
-  ).toLocaleString(
-    "pt-BR",
-    {
-      style: "currency",
-      currency: "BRL",
-    },
+function CenteredMovieImage({ src, title }: { src: string; title: string }) {
+  return (
+    <div className="showcase-card__image-frame">
+      <img className="showcase-card__image-backdrop" src={src} alt="" aria-hidden="true" />
+      <img className="showcase-card__image-main" src={src} alt={title} />
+    </div>
   )
 }
 
 export function Events() {
-  const [
-    searchParams,
-    setSearchParams,
-  ] = useSearchParams()
-
-  const queryFromUrl =
-    searchParams.get("q") ?? ""
-
-  const selectedState =
-    searchParams.get("uf") ?? ""
-
-  const selectedCity =
-    searchParams.get("cidade") ?? ""
-
-  const [
-    events,
-    setEvents,
-  ] =
-    useState<EventSummary[]>([])
-
-  const [
-    search,
-    setSearch,
-  ] =
-    useState(queryFromUrl)
-
-  const [
-    loading,
-    setLoading,
-  ] =
-    useState(true)
-
-  const [
-    error,
-    setError,
-  ] =
-    useState("")
-
-  const [
-    railPaused,
-    setRailPaused,
-  ] =
-    useState(false)
-
-  const railRef =
-    useRef<HTMLDivElement | null>(
-      null,
-    )
-
-  async function loadEvents(
-    query?: string,
-  ) {
-    setLoading(true)
-    setError("")
-
-    try {
-      const result =
-        await getEvents(query)
-
-      setEvents(result)
-    } catch {
-      setError(
-        "Não foi possível carregar os eventos.",
-      )
-    } finally {
-      setLoading(false)
-    }
-  }
+  const [searchParams, setSearchParams] = useSearchParams()
+  const queryFromUrl = searchParams.get("q") ?? ""
+  const selectedState = searchParams.get("uf") ?? ""
+  const selectedCity = searchParams.get("cidade") ?? ""
+  const [events, setEvents] = useState<EventSummary[]>([])
+  const [search, setSearch] = useState(queryFromUrl)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+  const [showAllEvents, setShowAllEvents] = useState(false)
 
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- a URL é a fonte do filtro e dispara a busca remota
-    void loadEvents(
-      queryFromUrl ||
-        undefined,
-    )
+    let active = true
+    getEvents(queryFromUrl || undefined)
+      .then((result) => active && setEvents(result))
+      .catch(() => active && setError("Não foi possível carregar os eventos."))
+      .finally(() => active && setLoading(false))
+    return () => {
+      active = false
+    }
   }, [queryFromUrl])
 
-  const visibleEvents =
-    useMemo(
-      () =>
-        events.filter(
-          (event) => {
-            const location =
-              parseEventLocation(
-                event.city,
-              )
+  const visibleEvents = useMemo(
+    () =>
+      events.filter((event) => {
+        const location = parseEventLocation(event.city)
+        if (selectedState && location.state !== selectedState) return false
+        if (selectedCity && location.city !== selectedCity) return false
+        return true
+      }),
+    [events, selectedCity, selectedState],
+  )
 
-            if (
-              selectedState &&
-              location.state !==
-                selectedState
-            ) {
-              return false
-            }
+  const featuredEvents = useMemo(
+    () => visibleEvents.filter((event) => Boolean(event.posterUrl)).slice(0, 5),
+    [visibleEvents],
+  )
+  const catalogEvents = showAllEvents ? visibleEvents : visibleEvents.slice(0, 4)
 
-            if (
-              selectedCity &&
-              location.city !==
-                selectedCity
-            ) {
-              return false
-            }
-
-            return true
-          },
-        ),
-      [
-        events,
-        selectedCity,
-        selectedState,
-      ],
-    )
-
-  const featuredEvents =
-    useMemo(
-      () =>
-        visibleEvents
-          .filter(
-            (event) =>
-              Boolean(
-                event.posterUrl,
-              ),
-          )
-          .slice(0, 6),
-      [visibleEvents],
-    )
-
-  useEffect(() => {
-    railRef.current?.scrollTo({
-      left: 0,
-    })
-  }, [
-    selectedCity,
-    selectedState,
-  ])
-
-  useEffect(() => {
-    if (
-      railPaused ||
-      visibleEvents.length <= 1
-    ) {
-      return
-    }
-
-    const interval =
-      window.setInterval(
-        () => {
-          const rail =
-            railRef.current
-
-          if (!rail) {
-            return
-          }
-
-          const first =
-            rail
-              .firstElementChild as
-              | HTMLElement
-              | null
-
-          if (!first) {
-            return
-          }
-
-          const distance =
-            first.offsetWidth + 22
-
-          const maxScroll =
-            rail.scrollWidth -
-            rail.clientWidth
-
-          if (
-            rail.scrollLeft >=
-            maxScroll - 10
-          ) {
-            rail.scrollTo({
-              left: 0,
-              behavior:
-                "smooth",
-            })
-
-            return
-          }
-
-          rail.scrollBy({
-            left: distance,
-            behavior: "smooth",
-          })
-        },
-        4200,
-      )
-
-    return () => {
-      window.clearInterval(
-        interval,
-      )
-    }
-  }, [
-    railPaused,
-    visibleEvents.length,
-  ])
-
-  function handleSearch(
-    formEvent: FormEvent,
-  ) {
+  function handleSearch(formEvent: FormEvent) {
     formEvent.preventDefault()
-
-    const value =
-      search.trim()
-
-    const next =
-      new URLSearchParams(
-        searchParams,
-      )
-
-    if (value) {
-      next.set(
-        "q",
-        value,
-      )
-    } else {
-      next.delete("q")
+    const next = new URLSearchParams(searchParams)
+    const value = search.trim()
+    if (value === queryFromUrl.trim()) {
+      document.getElementById("event-catalog")?.scrollIntoView({ behavior: "smooth", block: "start" })
+      return
     }
-
+    if (value) next.set("q", value)
+    else next.delete("q")
+    setLoading(true)
+    setError("")
     setSearchParams(next)
   }
 
-  function handleLocationChange(
-    state: string,
-    city: string,
-  ) {
-    const next =
-      new URLSearchParams(
-        searchParams,
-      )
-
-    if (state) {
-      next.set(
-        "uf",
-        state,
-      )
-    } else {
-      next.delete("uf")
-    }
-
-    if (city) {
-      next.set(
-        "cidade",
-        city,
-      )
-    } else {
-      next.delete("cidade")
-    }
-
+  function handleLocationChange(state: string, city: string) {
+    const next = new URLSearchParams(searchParams)
+    if (state) next.set("uf", state)
+    else next.delete("uf")
+    if (city) next.set("cidade", city)
+    else next.delete("cidade")
     setSearchParams(next)
   }
 
-  function moveRail(
-    direction: -1 | 1,
-  ) {
-    const rail =
-      railRef.current
-
-    if (!rail) {
-      return
-    }
-
-    const first =
-      rail
-        .firstElementChild as
-        | HTMLElement
-        | null
-
-    if (!first) {
-      return
-    }
-
-    rail.scrollBy({
-      left:
-        direction *
-        (first.offsetWidth + 22),
-
-      behavior: "smooth",
-    })
-  }
+  const discovery = (
+    <div className="hero-discovery">
+      <form className="hero-search" onSubmit={handleSearch}>
+        <span className="hero-search__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="m21 21-4.4-4.4m2.4-5.6a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          placeholder="Busque por evento, artista ou cidade"
+          aria-label="Buscar eventos"
+          value={search}
+          onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
+        />
+        <button type="submit">Explorar eventos</button>
+      </form>
+      <div className="hero-locations">
+        <LocationPicker
+          events={events}
+          value={{ state: selectedState, city: selectedCity }}
+          onChange={(value) => handleLocationChange(value.state, value.city)}
+        />
+        <span>São Paulo</span>
+        <span>Rio de Janeiro</span>
+      </div>
+    </div>
+  )
 
   return (
-    <>
+    <div className="home-shell">
       <SiteHeader />
-
-      <main className="elite-home">
-        <section className="elite-home-search">
-          <form
-            className="elite-search-box"
-            onSubmit={handleSearch}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                d="m21 21-4.4-4.4m2.4-5.6a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
-              />
-            </svg>
-
-            <input
-              type="search"
-              placeholder="Buscar eventos, filmes ou locais"
-              value={search}
-              onChange={(
-                event: ChangeEvent<HTMLInputElement>,
-              ) =>
-                setSearch(
-                  event.target
-                    .value,
-                )
-              }
-            />
-
-            <button
-              type="submit"
-            >
-              Buscar
-            </button>
-          </form>
-
-          <LocationPicker
-            events={events}
-            value={{
-              state:
-                selectedState,
-              city:
-                selectedCity,
-            }}
-            onChange={(value) =>
-              handleLocationChange(
-                value.state,
-                value.city,
-              )
-            }
-          />
-        </section>
-
-        {!loading &&
-          featuredEvents.length >
-            0 && (
-            <FeaturedCarousel
-              events={featuredEvents}
-            />
-          )}
-
-        <section className="elite-explore">
-          <div className="elite-explore__heading">
-            <div>
-              <h2>
-                Explore os eventos
-              </h2>
-
-              <p>
-                Encontre experiências
-                para aproveitar.
-              </p>
+      <main className="home-main">
+        {!loading && featuredEvents.length > 0 ? (
+          <FeaturedCarousel events={featuredEvents}>{discovery}</FeaturedCarousel>
+        ) : (
+          <section className="home-hero home-hero--empty">
+            <div className="home-hero__content">
+              <div className="home-hero__discovery">
+                <h1>
+                  Viva o que
+                  <br />
+                  acontece agora.
+                </h1>
+                {discovery}
+              </div>
             </div>
+          </section>
+        )}
 
-            <div className="elite-rail-controls">
-              <button
-                type="button"
-                onClick={() =>
-                  moveRail(-1)
-                }
-                aria-label="Eventos anteriores"
-              >
-                ‹
+        <section id="event-catalog" className="events-showcase">
+          <header className="showcase-heading">
+            <h2>Em destaque</h2>
+            {visibleEvents.length > 4 && (
+              <button type="button" onClick={() => setShowAllEvents((value) => !value)} aria-expanded={showAllEvents}>
+                <span>{showAllEvents ? "Mostrar menos" : "Ver todos os eventos"}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={showAllEvents ? "m6 15 6-6 6 6" : "m9 6 6 6-6 6"} />
+                </svg>
               </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  moveRail(1)
-                }
-                aria-label="Próximos eventos"
-              >
-                ›
-              </button>
-            </div>
-          </div>
-
-          {loading && (
-            <div className="elite-state">
-              Carregando eventos...
-            </div>
-          )}
-
+            )}
+          </header>
+          {loading && <div className="catalog-state">Carregando a programação…</div>}
           {error && (
-            <div
-              className="elite-state elite-state--error"
-              role="alert"
-            >
+            <div className="catalog-state catalog-state--error" role="alert">
               {error}
             </div>
           )}
+          {!loading && !error && catalogEvents.length === 0 && (
+            <div className="catalog-state">
+              <strong>Nenhum evento encontrado.</strong>
+              <p>Tente outra busca ou localização.</p>
+            </div>
+          )}
 
-          {!loading &&
-            !error &&
-            visibleEvents.length ===
-              0 && (
-              <div className="elite-state">
-                <strong>
-                  Nenhum evento
-                  encontrado
-                </strong>
+          {!loading && catalogEvents.length > 0 && (
+            <div className="showcase-grid">
+              {catalogEvents.map((event) => {
+                const image = getHighQualityImage(event.posterUrl)
+                const date = getDateParts(event.eventDate)
+                return (
+                  <Link key={event.id} to={`/events/${event.id}`} className="showcase-card">
+                    {image ? (
+                      <CenteredMovieImage src={image} title={event.title} />
+                    ) : (
+                      <div className="showcase-card__placeholder">Elite Eventos</div>
+                    )}
+                    <div className="showcase-card__shade" />
+                    <span className="showcase-card__date">
+                      <strong>{date.day}</strong>
+                      <b>{date.month}</b>
+                      <small>
+                        {date.weekday} · {formatTime(event.eventDate)}
+                      </small>
+                    </span>
+                    {event.availableCapacity === 0 && <span className="showcase-card__sold">Esgotado</span>}
+                    <div className="showcase-card__copy">
+                      <span>Evento</span>
+                      <h3>{event.title}</h3>
+                      <p>{event.venue}</p>
+                      <p>{event.city}</p>
+                      <div>
+                        <small>A partir de</small>
+                        <strong>{formatPrice(event.price)}</strong>
+                      </div>
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
 
-                <p>
-                  Tente outra busca ou
-                  localização.
-                </p>
-              </div>
-            )}
-
-          {!loading &&
-            visibleEvents.length >
-              0 && (
-              <div
-                className="elite-event-rail"
-                ref={railRef}
-                onMouseEnter={() =>
-                  setRailPaused(true)
-                }
-                onMouseLeave={() =>
-                  setRailPaused(
-                    false,
+          {visibleEvents.length > 0 && (
+            <section className="weekly-agenda">
+              <header>
+                <h2>Agenda da semana</h2>
+                <span>Ver agenda completa →</span>
+              </header>
+              <div>
+                {visibleEvents.slice(0, 8).map((event, index) => {
+                  const date = getDateParts(event.eventDate)
+                  return (
+                    <Link className={index === 0 ? "is-current" : ""} key={event.id} to={`/events/${event.id}`}>
+                      <span>{index === 0 ? "Hoje" : date.weekday}</span>
+                      <strong>
+                        {date.day} {date.month}
+                      </strong>
+                    </Link>
                   )
-                }
-              >
-                {visibleEvents.map(
-                  (event) => {
-                    const image =
-                      getHighQualityImage(
-                        event.posterUrl,
-                      )
-
-                    return (
-                      <Link
-                        key={
-                          event.id
-                        }
-                        to={`/events/${event.id}`}
-                        className="elite-event-card"
-                      >
-                        <div className="elite-event-card__image">
-                          {image ? (
-                            <>
-                              <img
-                                className="elite-event-card__image-bg"
-                                src={
-                                  image
-                                }
-                                alt=""
-                                aria-hidden="true"
-                              />
-
-                              <img
-                                className="elite-event-card__image-main"
-                                src={
-                                  image
-                                }
-                                alt={
-                                  event.title
-                                }
-                              />
-                            </>
-                          ) : (
-                            <div className="elite-event-card__placeholder">
-                              Sem imagem
-                            </div>
-                          )}
-
-                          {event.availableCapacity ===
-                            0 && (
-                            <span className="elite-sold-out">
-                              Esgotado
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="elite-event-card__body">
-                          <h3>
-                            {
-                              event.title
-                            }
-                          </h3>
-
-                          <p className="elite-event-card__date">
-                            {formatDate(
-                              event.eventDate,
-                            )}
-                          </p>
-
-                          <p className="elite-event-card__venue">
-                            {
-                              event.venue
-                            }
-                          </p>
-
-                          <p className="elite-event-card__city">
-                            {
-                              event.city
-                            }
-                          </p>
-
-                          <div className="elite-event-card__price">
-                            <span>
-                              A partir de
-                            </span>
-
-                            <strong>
-                              {formatPrice(
-                                event.price,
-                              )}
-                            </strong>
-                          </div>
-                        </div>
-                      </Link>
-                    )
-                  },
-                )}
+                })}
               </div>
-            )}
+            </section>
+          )}
+        </section>
+
+        <section className="service-promises" aria-label="Benefícios Elite Eventos">
+          <article>
+            <span>✓</span>
+            <div>
+              <strong>Compra segura</strong>
+              <p>Ambiente protegido e parceiros oficiais.</p>
+            </div>
+          </article>
+          <article>
+            <span>◇</span>
+            <div>
+              <strong>Ingressos 100% oficiais</strong>
+              <p>Procedência e validação garantidas.</p>
+            </div>
+          </article>
+          <article>
+            <span>↻</span>
+            <div>
+              <strong>Acesso facilitado</strong>
+              <p>Uma experiência simples do início ao fim.</p>
+            </div>
+          </article>
+          <article>
+            <span>◎</span>
+            <div>
+              <strong>Atendimento humano</strong>
+              <p>Suporte antes, durante e depois.</p>
+            </div>
+          </article>
         </section>
       </main>
-    </>
+    </div>
   )
 }

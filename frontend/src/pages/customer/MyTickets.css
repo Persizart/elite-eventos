@@ -189,10 +189,7 @@
 }
 
 .my-tickets-page main.my-tickets-content {
-  width: min(
-    calc(100% - 70px),
-    960px
-  ) !important;
+  width: min(calc(100% - 70px), 960px) !important;
   max-width: none !important;
   margin: 0 auto !important;
   padding: 40px 0 70px !important;
@@ -227,10 +224,7 @@
   border-bottom: 1px solid #39434d;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-tickets-tabs
-button {
+.my-tickets-page .my-tickets-content .my-tickets-tabs button {
   position: relative;
   display: flex !important;
   align-items: center !important;
@@ -248,10 +242,7 @@ button {
   font-weight: 500 !important;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-tickets-tabs
-button::after {
+.my-tickets-page .my-tickets-content .my-tickets-tabs button::after {
   content: "";
   position: absolute;
   right: 0;
@@ -261,26 +252,17 @@ button::after {
   background: transparent;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-tickets-tabs
-button:hover {
+.my-tickets-page .my-tickets-content .my-tickets-tabs button:hover {
   color: #ffffff !important;
   background: transparent !important;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-tickets-tabs
-button.is-active {
+.my-tickets-page .my-tickets-content .my-tickets-tabs button.is-active {
   color: #ffffff !important;
   background: transparent !important;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-tickets-tabs
-button.is-active::after {
+.my-tickets-page .my-tickets-content .my-tickets-tabs button.is-active::after {
   background: #4664ff;
 }
 
@@ -289,10 +271,7 @@ button.is-active::after {
   gap: 14px;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-tickets-orders
-article.my-ticket-order {
+.my-tickets-page .my-tickets-content .my-tickets-orders article.my-ticket-order {
   overflow: hidden !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -437,9 +416,7 @@ article.my-ticket-order {
   background: #572b31;
 }
 
-.my-tickets-page
-.my-tickets-content
-button.my-ticket-details-button {
+.my-tickets-page .my-tickets-content button.my-ticket-details-button {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
@@ -455,9 +432,7 @@ button.my-ticket-details-button {
   font-weight: 500 !important;
 }
 
-.my-tickets-page
-.my-tickets-content
-button.my-ticket-details-button:hover {
+.my-tickets-page .my-tickets-content button.my-ticket-details-button:hover {
   color: #ffffff !important;
   background: transparent !important;
 }
@@ -476,8 +451,7 @@ button.my-ticket-details-button:hover {
   transition: transform 160ms ease;
 }
 
-.my-ticket-order.is-expanded
-.my-ticket-details-button svg {
+.my-ticket-order.is-expanded .my-ticket-details-button svg {
   transform: rotate(90deg);
 }
 
@@ -554,10 +528,7 @@ button.my-ticket-details-button:hover {
   outline: none;
 }
 
-.my-tickets-page
-.my-tickets-content
-.my-ticket-share
-button,
+.my-tickets-page .my-tickets-content .my-ticket-share button,
 .my-ticket-share a {
   display: inline-flex !important;
   align-items: center;
@@ -618,21 +589,15 @@ button,
   text-decoration: none;
 }
 
-@media (
-  max-width: 950px
-) {
+@media (max-width: 950px) {
   .my-tickets-layout {
     grid-template-columns:
       240px
       minmax(0, 1fr);
   }
 
-  .my-tickets-page
-  main.my-tickets-content {
-    width:
-      calc(
-        100% - 40px
-      ) !important;
+  .my-tickets-page main.my-tickets-content {
+    width: calc(100% - 40px) !important;
   }
 
   .my-ticket-order__summary {
@@ -649,15 +614,11 @@ button,
     grid-column: 1 / -1;
     justify-content: flex-end;
     min-height: 42px !important;
-    border-top:
-      1px solid
-      #303841 !important;
+    border-top: 1px solid #303841 !important;
   }
 }
 
-@media (
-  max-width: 700px
-) {
+@media (max-width: 700px) {
   .my-tickets-topbar {
     padding: 0 16px;
   }
@@ -675,24 +636,17 @@ button,
   }
 
   .my-tickets-menu {
-    grid-template-columns:
-      1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     padding-top: 18px;
   }
 
   .my-tickets-logout {
-    margin-top:
-      18px !important;
+    margin-top: 18px !important;
   }
 
-  .my-tickets-page
-  main.my-tickets-content {
-    width:
-      calc(
-        100% - 24px
-      ) !important;
-    padding:
-      28px 0 50px !important;
+  .my-tickets-page main.my-tickets-content {
+    width: calc(100% - 24px) !important;
+    padding: 28px 0 50px !important;
   }
 
   .my-tickets-tabs {
@@ -716,8 +670,7 @@ button,
   }
 
   .my-ticket-order__details {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
   .my-ticket-qr {

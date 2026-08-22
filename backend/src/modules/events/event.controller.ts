@@ -2,11 +2,7 @@ import type { Request, Response } from "express"
 
 import type { AuthenticatedRequest } from "../../middlewares/auth.middleware"
 
-import {
-  createEventSchema,
-  updateEventSchema,
-  publicEventSearchSchema,
-} from "./event.schemas"
+import { createEventSchema, updateEventSchema, publicEventSearchSchema } from "./event.schemas"
 
 import {
   createEvent,
@@ -20,9 +16,7 @@ import {
   InvalidEventStateError,
 } from "./event.service"
 
-function getRouteParam(
-  param: string | string[] | undefined,
-): string | undefined {
+function getRouteParam(param: string | string[] | undefined): string | undefined {
   if (Array.isArray(param)) {
     return param[0]
   }
@@ -30,10 +24,7 @@ function getRouteParam(
   return param
 }
 
-export async function createEventController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function createEventController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
@@ -50,10 +41,7 @@ export async function createEventController(
   }
 
   try {
-    const event = await createEvent(
-      req.user.id,
-      parsed.data,
-    )
+    const event = await createEvent(req.user.id, parsed.data)
 
     return res.status(201).json({
       event,
@@ -79,10 +67,7 @@ export async function createEventController(
   }
 }
 
-export async function listOrganizerEventsController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function listOrganizerEventsController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
@@ -90,9 +75,7 @@ export async function listOrganizerEventsController(
   }
 
   try {
-    const events = await listOrganizerEvents(
-      req.user.id,
-    )
+    const events = await listOrganizerEvents(req.user.id)
 
     return res.status(200).json({
       events,
@@ -106,10 +89,7 @@ export async function listOrganizerEventsController(
   }
 }
 
-export async function updateEventController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function updateEventController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
@@ -134,11 +114,7 @@ export async function updateEventController(
   }
 
   try {
-    const event = await updateEvent(
-      req.user.id,
-      eventId,
-      parsed.data,
-    )
+    const event = await updateEvent(req.user.id, eventId, parsed.data)
 
     return res.status(200).json({
       event,
@@ -164,10 +140,7 @@ export async function updateEventController(
   }
 }
 
-export async function publishEventController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function publishEventController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
@@ -183,10 +156,7 @@ export async function publishEventController(
   }
 
   try {
-    const event = await publishEvent(
-      req.user.id,
-      eventId,
-    )
+    const event = await publishEvent(req.user.id, eventId)
 
     return res.status(200).json({
       message: "Evento publicado com sucesso",
@@ -213,13 +183,8 @@ export async function publishEventController(
   }
 }
 
-export async function listPublicEventsController(
-  req: Request,
-  res: Response,
-) {
-  const parsed = publicEventSearchSchema.safeParse(
-    req.query,
-  )
+export async function listPublicEventsController(req: Request, res: Response) {
+  const parsed = publicEventSearchSchema.safeParse(req.query)
 
   if (!parsed.success) {
     return res.status(400).json({
@@ -242,10 +207,7 @@ export async function listPublicEventsController(
   }
 }
 
-export async function getPublicEventController(
-  req: Request,
-  res: Response,
-) {
+export async function getPublicEventController(req: Request, res: Response) {
   const eventId = getRouteParam(req.params.id)
 
   if (!eventId) {

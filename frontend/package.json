@@ -8,8 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "lint:ci": "oxlint --deny-warnings",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "test": "vitest run",
     "typecheck": "tsc -b --pretty false",
-    "quality": "npm run lint:ci && npm run build",
+    "quality": "npm run lint:ci && npm run format:check && npm test && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,7 +28,9 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
     "oxlint": "^1.75.0",
+    "prettier": "^3.9.6",
     "typescript": "~6.0.2",
-    "vite": "^8.2.0"
+    "vite": "^8.2.0",
+    "vitest": "^4.1.11"
   }
 }

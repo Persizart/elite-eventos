@@ -4,11 +4,7 @@ import type { AuthenticatedRequest } from "./auth.middleware"
 type Role = "CUSTOMER" | "ORGANIZER" | "GATE"
 
 export function authorizeRole(...allowedRoles: Role[]) {
-  return (
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) => {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     if (!req.user) {
       return res.status(401).json({
         message: "Usuário não autenticado",

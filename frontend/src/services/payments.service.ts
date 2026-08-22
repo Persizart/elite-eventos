@@ -16,26 +16,15 @@ export interface PaymentResult {
   ticketsIssued: number
 }
 
-export async function processPayment(
-  reservationId: string,
-  cardNumber: string,
-) {
+export async function processPayment(reservationId: string, cardNumber: string) {
   try {
-    const response =
-      await api.post<PaymentResult>(
-        `/reservations/${reservationId}/payment`,
-        {
-          cardNumber,
-        },
-      )
+    const response = await api.post<PaymentResult>(`/reservations/${reservationId}/payment`, {
+      cardNumber,
+    })
 
     return response.data
   } catch (error) {
-    if (
-      axios.isAxiosError<PaymentResult>(error) &&
-      error.response?.status === 402 &&
-      error.response.data
-    ) {
+    if (axios.isAxiosError<PaymentResult>(error) && error.response?.status === 402 && error.response.data) {
       return error.response.data
     }
 

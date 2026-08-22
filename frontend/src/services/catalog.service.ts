@@ -9,9 +9,7 @@ export interface CatalogMovie {
   source: "TMDB"
 }
 
-export async function searchCatalogMovies(
-  query: string,
-) {
+export async function searchCatalogMovies(query: string) {
   const response = await api.get<{
     results: CatalogMovie[]
   }>("/catalog/movies/search", {

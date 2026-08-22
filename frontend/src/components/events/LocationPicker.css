@@ -1,5 +1,4 @@
-.elite-home-search
-.elite-location-picker {
+.elite-home-search .elite-location-picker {
   position: relative;
   display: block;
   flex: 0 0 auto;
@@ -7,8 +6,7 @@
   height: auto;
 }
 
-.elite-home-search
-button.elite-location-picker__trigger {
+.elite-home-search button.elite-location-picker__trigger {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -36,9 +34,7 @@ button.elite-location-picker__trigger {
   appearance: none !important;
 }
 
-.elite-home-search
-button.elite-location-picker__trigger
-> svg {
+.elite-home-search button.elite-location-picker__trigger > svg {
   display: block !important;
   width: 17px !important;
   min-width: 17px !important;
@@ -56,19 +52,13 @@ button.elite-location-picker__trigger
   stroke-linejoin: round !important;
 }
 
-.elite-home-search
-button.elite-location-picker__trigger
-> svg path,
-.elite-home-search
-button.elite-location-picker__trigger
-> svg circle {
+.elite-home-search button.elite-location-picker__trigger > svg path,
+.elite-home-search button.elite-location-picker__trigger > svg circle {
   fill: none !important;
   stroke: currentColor !important;
 }
 
-.elite-home-search
-button.elite-location-picker__trigger
-> .elite-location-picker__chevron {
+.elite-home-search button.elite-location-picker__trigger > .elite-location-picker__chevron {
   width: 14px !important;
   min-width: 14px !important;
   max-width: 14px !important;
@@ -81,26 +71,15 @@ button.elite-location-picker__trigger
 
 .elite-location-picker__panel {
   position: absolute;
-  top:
-    calc(
-      100% + 10px
-    );
+  top: calc(100% + 10px);
   right: 0;
   z-index: 100;
   width: 310px;
   padding: 18px;
   background: #ffffff;
-  border: 1px solid
-    #dfe4ea;
+  border: 1px solid #dfe4ea;
   border-radius: 10px;
-  box-shadow:
-    0 18px 45px
-    rgba(
-      28,
-      38,
-      52,
-      0.14
-    );
+  box-shadow: 0 18px 45px rgba(28, 38, 52, 0.14);
 }
 
 .elite-location-picker__heading {
@@ -111,14 +90,12 @@ button.elite-location-picker__trigger
   margin-bottom: 16px;
 }
 
-.elite-location-picker__heading
-strong {
+.elite-location-picker__heading strong {
   color: #242c37;
   font-size: 15px;
 }
 
-.elite-location-picker__heading
-button {
+.elite-location-picker__heading button {
   display: grid !important;
   place-items: center !important;
   width: 28px !important;
@@ -140,22 +117,19 @@ button {
   cursor: pointer !important;
 }
 
-.elite-location-picker__panel
-label {
+.elite-location-picker__panel label {
   display: grid;
   gap: 7px;
   margin-top: 13px;
 }
 
-.elite-location-picker__panel
-label > span {
+.elite-location-picker__panel label > span {
   color: #525c69;
   font-size: 12px;
   font-weight: 700;
 }
 
-.elite-location-picker__panel
-select {
+.elite-location-picker__panel select {
   display: block;
   width: 100%;
   height: 42px;
@@ -164,8 +138,7 @@ select {
   padding: 0 11px;
   color: #252d38;
   background: #ffffff;
-  border: 1px solid
-    #d7dde5;
+  border: 1px solid #d7dde5;
   border-radius: 7px;
   outline: none;
   font-family: inherit;
@@ -174,17 +147,9 @@ select {
   appearance: auto;
 }
 
-.elite-location-picker__panel
-select:focus {
+.elite-location-picker__panel select:focus {
   border-color: #0868e8;
-  box-shadow:
-    0 0 0 3px
-    rgba(
-      8,
-      104,
-      232,
-      0.1
-    );
+  box-shadow: 0 0 0 3px rgba(8, 104, 232, 0.1);
 }
 
 .elite-location-picker__actions {
@@ -195,8 +160,7 @@ select:focus {
   margin-top: 18px;
 }
 
-.elite-location-picker__actions
-button {
+.elite-location-picker__actions button {
   display: inline-block !important;
   width: auto !important;
   min-width: 0 !important;
@@ -225,29 +189,19 @@ button {
   color: #0868e8 !important;
 }
 
-@media (
-  max-width: 720px
-) {
-  .elite-home-search
-  .elite-location-picker {
+@media (max-width: 720px) {
+  .elite-home-search .elite-location-picker {
     align-self: flex-start;
   }
 
   .elite-location-picker__panel {
     right: auto;
     left: 0;
-    width:
-      min(
-        310px,
-        calc(
-          100vw - 28px
-        )
-      );
+    width: min(310px, calc(100vw - 28px));
   }
 }
 
-.elite-home-search
-button.elite-location-picker__trigger {
+.elite-home-search button.elite-location-picker__trigger {
   color: #5da9ff !important;
   background: #0d1b22 !important;
   border: 1px solid #22313a !important;
@@ -255,8 +209,7 @@ button.elite-location-picker__trigger {
   box-shadow: none !important;
 }
 
-.elite-home-search
-button.elite-location-picker__trigger:hover {
+.elite-home-search button.elite-location-picker__trigger:hover {
   color: #8bc2ff !important;
   background: #10232c !important;
   border-color: #3f8cff !important;
@@ -270,34 +223,29 @@ button.elite-location-picker__trigger:hover {
   box-shadow: none;
 }
 
-.elite-location-picker__heading
-strong {
+.elite-location-picker__heading strong {
   color: #f4f6f8;
 }
 
-.elite-location-picker__heading
-button {
+.elite-location-picker__heading button {
   color: #9aa6af !important;
   background: transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-.elite-location-picker__panel
-label > span {
+.elite-location-picker__panel label > span {
   color: #9aa6af;
 }
 
-.elite-location-picker__panel
-select {
+.elite-location-picker__panel select {
   color: #f4f6f8;
   background: #0d1b22;
   border-color: #2a3943;
   border-radius: 0;
 }
 
-.elite-location-picker__panel
-select:focus {
+.elite-location-picker__panel select:focus {
   border-color: #3f8cff;
   box-shadow: none;
 }
@@ -310,14 +258,12 @@ select:focus {
   color: #5da9ff !important;
 }
 
-.elite-location-picker__panel
-select option {
+.elite-location-picker__panel select option {
   color: #111820 !important;
   background: #ffffff !important;
 }
 
-.elite-location-picker__panel
-select option:checked {
+.elite-location-picker__panel select option:checked {
   color: #111820 !important;
 }
 

@@ -8,14 +8,9 @@ export const createEventSchema = z.object({
 
   eventDate: z.coerce.date(),
 
-  price: z.coerce
-    .number()
-    .positive("O preço deve ser maior que zero"),
+  price: z.coerce.number().positive("O preço deve ser maior que zero"),
 
-  capacity: z.coerce
-    .number()
-    .int()
-    .positive("A capacidade deve ser maior que zero"),
+  capacity: z.coerce.number().int().positive("A capacidade deve ser maior que zero"),
 })
 
 export const updateEventSchema = z
@@ -25,21 +20,11 @@ export const updateEventSchema = z
 
     eventDate: z.coerce.date().optional(),
 
-    price: z.coerce
-      .number()
-      .positive("O preço deve ser maior que zero")
-      .optional(),
+    price: z.coerce.number().positive("O preço deve ser maior que zero").optional(),
 
-    capacity: z.coerce
-      .number()
-      .int()
-      .positive("A capacidade deve ser maior que zero")
-      .optional(),
+    capacity: z.coerce.number().int().positive("A capacidade deve ser maior que zero").optional(),
   })
-  .refine(
-    (data) => Object.keys(data).length > 0,
-    "Informe pelo menos um campo para alterar",
-  )
+  .refine((data) => Object.keys(data).length > 0, "Informe pelo menos um campo para alterar")
 
 export const publicEventSearchSchema = z.object({
   q: z.string().trim().optional(),
@@ -47,6 +32,4 @@ export const publicEventSearchSchema = z.object({
 
 export type CreateEventInput = z.infer<typeof createEventSchema>
 export type UpdateEventInput = z.infer<typeof updateEventSchema>
-export type PublicEventSearchInput = z.infer<
-  typeof publicEventSearchSchema
->
+export type PublicEventSearchInput = z.infer<typeof publicEventSearchSchema>

@@ -10,6 +10,4 @@ export const createReservationSchema = z.object({
     .max(10, "Máximo de 10 ingressos por reserva"),
 })
 
-export type CreateReservationInput = z.infer<
-  typeof createReservationSchema
->
+export type CreateReservationInput = z.infer<typeof createReservationSchema>

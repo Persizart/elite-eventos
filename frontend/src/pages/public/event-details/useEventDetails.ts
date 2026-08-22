@@ -2,7 +2,11 @@ import { useEffect, useState } from "react"
 import { getEventById } from "../../../services/events.service"
 import type { EventDetails } from "../../../services/events.service"
 
-interface State { event: EventDetails | null; loading: boolean; error: string }
+interface State {
+  event: EventDetails | null
+  loading: boolean
+  error: string
+}
 
 export function useEventDetails(id: string | undefined): State {
   const [state, setState] = useState<State>({
@@ -17,7 +21,9 @@ export function useEventDetails(id: string | undefined): State {
     getEventById(id)
       .then((event) => active && setState({ event, loading: false, error: "" }))
       .catch(() => active && setState({ event: null, loading: false, error: "Não foi possível carregar o evento." }))
-    return () => { active = false }
+    return () => {
+      active = false
+    }
   }, [id])
 
   return state

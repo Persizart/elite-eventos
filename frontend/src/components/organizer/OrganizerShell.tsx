@@ -1,33 +1,17 @@
-import type {
-  ReactNode,
-} from "react"
+import type { ReactNode } from "react"
 
-import {
-  Link,
-  useNavigate,
-} from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
-import {
-  getStoredUser,
-  logout,
-} from "../../services/auth.service"
+import { getStoredUser, logout } from "../../services/auth.service"
 
 interface OrganizerShellProps {
   children: ReactNode
   active: "home" | "events" | "create"
 }
 
-type IconName =
-  | "home"
-  | "plus"
-  | "globe"
-  | "logout"
+type IconName = "home" | "plus" | "globe" | "logout"
 
-function OrganizerIcon({
-  name,
-}: {
-  name: IconName
-}) {
+function OrganizerIcon({ name }: { name: IconName }) {
   if (name === "home") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -62,10 +46,7 @@ function OrganizerIcon({
   )
 }
 
-export function OrganizerShell({
-  children,
-  active,
-}: OrganizerShellProps) {
+export function OrganizerShell({ children, active }: OrganizerShellProps) {
   const navigate = useNavigate()
   const user = getStoredUser()
 
@@ -85,50 +66,38 @@ export function OrganizerShell({
   return (
     <div className="organizer-shell">
       <aside className="organizer-sidebar">
-        <div className="organizer-sidebar__section-label">
-          PAINEL DO ORGANIZADOR
-        </div>
+        <Link to="/organizer" className="organizer-sidebar__brand">
+          <span>E</span>
+          <div>
+            <strong>Elite Eventos</strong>
+            <small>Gestão de eventos</small>
+          </div>
+        </Link>
+
+        <div className="organizer-sidebar__section-label">VISÃO GERAL</div>
 
         <nav className="organizer-sidebar__nav">
-          <Link
-            to="/organizer"
-            className={
-              active === "home"
-                ? "organizer-nav-link is-active"
-                : "organizer-nav-link"
-            }
-          >
+          <Link to="/organizer" className={active === "home" ? "organizer-nav-link is-active" : "organizer-nav-link"}>
             <OrganizerIcon name="home" />
             <span>Início</span>
           </Link>
 
           <Link
             to="/organizer/events/new"
-            className={
-              active === "create"
-                ? "organizer-nav-link is-active"
-                : "organizer-nav-link"
-            }
+            className={active === "create" ? "organizer-nav-link is-active" : "organizer-nav-link"}
           >
             <OrganizerIcon name="plus" />
             <span>Criar evento</span>
           </Link>
 
-          <Link
-            to="/events"
-            className="organizer-nav-link"
-          >
+          <Link to="/events" className="organizer-nav-link">
             <OrganizerIcon name="globe" />
             <span>Página pública</span>
           </Link>
         </nav>
 
         <div className="organizer-sidebar__bottom">
-          <button
-            type="button"
-            className="organizer-nav-link organizer-nav-link--button"
-            onClick={handleLogout}
-          >
+          <button type="button" className="organizer-nav-link organizer-nav-link--button" onClick={handleLogout}>
             <OrganizerIcon name="logout" />
             <span>Sair da conta</span>
           </button>
@@ -138,13 +107,13 @@ export function OrganizerShell({
       <div className="organizer-main">
         <header className="organizer-topbar">
           <div className="organizer-topbar__label">
-            Área do organizador
+            <span>Organização</span>
+            <b>/</b>
+            <strong>Painel de controle</strong>
           </div>
 
           <div className="organizer-profile">
-            <span className="organizer-profile__avatar">
-              {initials}
-            </span>
+            <span className="organizer-profile__avatar">{initials}</span>
 
             <div className="organizer-profile__copy">
               <strong>{user?.name}</strong>
@@ -153,9 +122,7 @@ export function OrganizerShell({
           </div>
         </header>
 
-        <div className="organizer-content">
-          {children}
-        </div>
+        <div className="organizer-content">{children}</div>
       </div>
     </div>
   )

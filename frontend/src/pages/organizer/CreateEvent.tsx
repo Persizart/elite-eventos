@@ -1,111 +1,67 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-} from "react"
+import { useEffect, useMemo, useState } from "react"
 
-import type {
-  FormEvent,
-} from "react"
+import type { FormEvent } from "react"
 
-import {
-  Link,
-  useNavigate,
-} from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 import axios from "axios"
 
-import {
-  OrganizerShell,
-} from "../../components/organizer/OrganizerShell"
+import { OrganizerShell } from "../../components/organizer/OrganizerShell"
 
-import {
-  searchCatalogMovies,
-} from "../../services/catalog.service"
+import { searchCatalogMovies } from "../../services/catalog.service"
 
-import type {
-  CatalogMovie,
-} from "../../services/catalog.service"
+import type { CatalogMovie } from "../../services/catalog.service"
 
-import {
-  createOrganizerEvent,
-} from "../../services/organizer.service"
+import { createOrganizerEvent } from "../../services/organizer.service"
 
-import {
-  getStoredUser,
-} from "../../services/auth.service"
+import { getStoredUser } from "../../services/auth.service"
 
 import "./Organizer.css"
 
 export function CreateEvent() {
   const navigate = useNavigate()
 
-  const user = useMemo(
-    () => getStoredUser(),
-    [],
-  )
+  const user = useMemo(() => getStoredUser(), [])
 
-  const [query, setQuery] =
-    useState("")
+  const [query, setQuery] = useState("")
 
-  const [movies, setMovies] =
-    useState<CatalogMovie[]>([])
+  const [movies, setMovies] = useState<CatalogMovie[]>([])
 
-  const [selectedMovie, setSelectedMovie] =
-    useState<CatalogMovie | null>(null)
+  const [selectedMovie, setSelectedMovie] = useState<CatalogMovie | null>(null)
 
-  const [venue, setVenue] =
-    useState("")
+  const [venue, setVenue] = useState("")
 
-  const [city, setCity] =
-    useState("")
+  const [city, setCity] = useState("")
 
-  const [eventDate, setEventDate] =
-    useState("")
+  const [eventDate, setEventDate] = useState("")
 
-  const [price, setPrice] =
-    useState("")
+  const [price, setPrice] = useState("")
 
-  const [capacity, setCapacity] =
-    useState("")
+  const [capacity, setCapacity] = useState("")
 
-  const [searching, setSearching] =
-    useState(false)
+  const [searching, setSearching] = useState(false)
 
-  const [creating, setCreating] =
-    useState(false)
+  const [creating, setCreating] = useState(false)
 
-  const [error, setError] =
-    useState("")
+  const [error, setError] = useState("")
 
   useEffect(() => {
-    if (
-      !user ||
-      user.role !== "ORGANIZER"
-    ) {
+    if (!user || user.role !== "ORGANIZER") {
       navigate("/login")
     }
   }, [navigate, user])
 
-  if (
-    !user ||
-    user.role !== "ORGANIZER"
-  ) {
+  if (!user || user.role !== "ORGANIZER") {
     return null
   }
 
-  async function handleSearch(
-    event: FormEvent,
-  ) {
+  async function handleSearch(event: FormEvent) {
     event.preventDefault()
 
-    const normalizedQuery =
-      query.trim()
+    const normalizedQuery = query.trim()
 
     if (normalizedQuery.length < 2) {
-      setError(
-        "Digite pelo menos 2 caracteres.",
-      )
+      setError("Digite pelo menos 2 caracteres.")
       return
     }
 
@@ -114,37 +70,25 @@ export function CreateEvent() {
     setSelectedMovie(null)
 
     try {
-      const result =
-        await searchCatalogMovies(
-          normalizedQuery,
-        )
+      const result = await searchCatalogMovies(normalizedQuery)
 
       setMovies(result)
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        setError(
-          error.response?.data?.message ??
-            "Não foi possível consultar a TMDb.",
-        )
+        setError(error.response?.data?.message ?? "Não foi possível consultar a TMDb.")
       } else {
-        setError(
-          "Não foi possível consultar a TMDb.",
-        )
+        setError("Não foi possível consultar a TMDb.")
       }
     } finally {
       setSearching(false)
     }
   }
 
-  async function handleCreate(
-    event: FormEvent,
-  ) {
+  async function handleCreate(event: FormEvent) {
     event.preventDefault()
 
     if (!selectedMovie) {
-      setError(
-        "Selecione um filme do catálogo.",
-      )
+      setError("Selecione um filme do catálogo.")
       return
     }
 
@@ -153,8 +97,7 @@ export function CreateEvent() {
 
     try {
       await createOrganizerEvent({
-        externalId:
-          selectedMovie.externalId,
+        externalId: selectedMovie.externalId,
         venue: venue.trim(),
         city: city.trim(),
         eventDate,
@@ -165,14 +108,9 @@ export function CreateEvent() {
       navigate("/organizer")
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        setError(
-          error.response?.data?.message ??
-            "Não foi possível criar o evento.",
-        )
+        setError(error.response?.data?.message ?? "Não foi possível criar o evento.")
       } else {
-        setError(
-          "Não foi possível criar o evento.",
-        )
+        setError("Não foi possível criar o evento.")
       }
     } finally {
       setCreating(false)
@@ -184,16 +122,10 @@ export function CreateEvent() {
       <section className="organizer-page-heading">
         <div>
           <h1>Criar evento</h1>
-          <p>
-            Escolha um filme da TMDb e configure
-            os dados da sessão.
-          </p>
+          <p>Escolha um filme da TMDb e configure os dados da sessão.</p>
         </div>
 
-        <Link
-          to="/organizer"
-          className="organizer-secondary-button"
-        >
+        <Link to="/organizer" className="organizer-secondary-button">
           Voltar ao painel
         </Link>
       </section>
@@ -203,31 +135,21 @@ export function CreateEvent() {
           <div className="organizer-form-step">
             <div>
               <h2>Escolha o filme</h2>
-              <p>
-                Busque no catálogo e selecione o título
-                que será usado no evento.
-              </p>
+              <p>Busque no catálogo e selecione o título que será usado no evento.</p>
             </div>
           </div>
 
           {!selectedMovie && (
             <>
-              <form
-                onSubmit={handleSearch}
-                className="organizer-search-form"
-              >
+              <form onSubmit={handleSearch} className="organizer-search-form">
                 <div className="organizer-field organizer-field--grow">
-                  <label htmlFor="movie">
-                    Buscar na TMDb
-                  </label>
+                  <label htmlFor="movie">Buscar na TMDb</label>
                   <input
                     id="movie"
                     type="search"
                     placeholder="Ex.: Batman"
                     value={query}
-                    onChange={(event) =>
-                      setQuery(event.target.value)
-                    }
+                    onChange={(event) => setQuery(event.target.value)}
                   />
                 </div>
 
@@ -236,17 +158,12 @@ export function CreateEvent() {
                   className="organizer-primary-button organizer-search-form__button"
                   disabled={searching}
                 >
-                  {searching
-                    ? "Buscando..."
-                    : "Buscar"}
+                  {searching ? "Buscando..." : "Buscar"}
                 </button>
               </form>
 
               {error && (
-                <div
-                  className="organizer-alert"
-                  role="alert"
-                >
+                <div className="organizer-alert" role="alert">
                   {error}
                 </div>
               )}
@@ -254,33 +171,17 @@ export function CreateEvent() {
               {movies.length > 0 && (
                 <div className="organizer-movie-grid">
                   {movies.map((movie) => (
-                    <article
-                      key={movie.externalId}
-                      className="organizer-movie-card"
-                    >
+                    <article key={movie.externalId} className="organizer-movie-card">
                       <div className="organizer-movie-card__poster">
-                        {movie.posterUrl ? (
-                          <img
-                            src={movie.posterUrl}
-                            alt={movie.title}
-                          />
-                        ) : (
-                          <span>Sem imagem</span>
-                        )}
+                        {movie.posterUrl ? <img src={movie.posterUrl} alt={movie.title} /> : <span>Sem imagem</span>}
                       </div>
 
                       <div className="organizer-movie-card__body">
                         <h3>{movie.title}</h3>
 
-                        {movie.releaseDate && (
-                          <span className="organizer-movie-card__date">
-                            {movie.releaseDate}
-                          </span>
-                        )}
+                        {movie.releaseDate && <span className="organizer-movie-card__date">{movie.releaseDate}</span>}
 
-                        {movie.description && (
-                          <p>{movie.description}</p>
-                        )}
+                        {movie.description && <p>{movie.description}</p>}
 
                         <button
                           type="button"
@@ -304,10 +205,7 @@ export function CreateEvent() {
             <div className="organizer-selected-movie">
               <div className="organizer-selected-movie__poster">
                 {selectedMovie.posterUrl ? (
-                  <img
-                    src={selectedMovie.posterUrl}
-                    alt={selectedMovie.title}
-                  />
+                  <img src={selectedMovie.posterUrl} alt={selectedMovie.title} />
                 ) : (
                   <span>E</span>
                 )}
@@ -316,9 +214,7 @@ export function CreateEvent() {
               <div className="organizer-selected-movie__copy">
                 <span>Filme selecionado</span>
                 <h3>{selectedMovie.title}</h3>
-                {selectedMovie.releaseDate && (
-                  <p>{selectedMovie.releaseDate}</p>
-                )}
+                {selectedMovie.releaseDate && <p>{selectedMovie.releaseDate}</p>}
               </div>
 
               <button
@@ -346,97 +242,71 @@ export function CreateEvent() {
           <div className="organizer-form-step">
             <div>
               <h2>Configure o evento</h2>
-              <p>
-                Defina local, cidade, data, preço e
-                capacidade antes de criar o rascunho.
-              </p>
+              <p>Defina local, cidade, data, preço e capacidade antes de criar o rascunho.</p>
             </div>
           </div>
 
           {selectedMovie ? (
-            <form
-              onSubmit={handleCreate}
-              className="organizer-event-form"
-            >
+            <form onSubmit={handleCreate} className="organizer-event-form">
               <div className="organizer-form-grid">
                 <div className="organizer-field">
-                  <label htmlFor="venue">
-                    Local
-                  </label>
+                  <label htmlFor="venue">Local</label>
                   <input
                     id="venue"
                     type="text"
                     value={venue}
-                    onChange={(event) =>
-                      setVenue(event.target.value)
-                    }
+                    onChange={(event) => setVenue(event.target.value)}
                     placeholder="Ex.: Cine Glauber Rocha"
                     required
                   />
                 </div>
 
                 <div className="organizer-field">
-                  <label htmlFor="city">
-                    Cidade
-                  </label>
+                  <label htmlFor="city">Cidade</label>
                   <input
                     id="city"
                     type="text"
                     value={city}
-                    onChange={(event) =>
-                      setCity(event.target.value)
-                    }
+                    onChange={(event) => setCity(event.target.value)}
                     placeholder="Salvador - BA"
                     required
                   />
                 </div>
 
                 <div className="organizer-field">
-                  <label htmlFor="date">
-                    Data e horário
-                  </label>
+                  <label htmlFor="date">Data e horário</label>
                   <input
                     id="date"
                     type="datetime-local"
                     value={eventDate}
-                    onChange={(event) =>
-                      setEventDate(event.target.value)
-                    }
+                    onChange={(event) => setEventDate(event.target.value)}
                     required
                   />
                 </div>
 
                 <div className="organizer-field">
-                  <label htmlFor="price">
-                    Preço
-                  </label>
+                  <label htmlFor="price">Preço</label>
                   <input
                     id="price"
                     type="number"
                     min="0.01"
                     step="0.01"
                     value={price}
-                    onChange={(event) =>
-                      setPrice(event.target.value)
-                    }
+                    onChange={(event) => setPrice(event.target.value)}
                     placeholder="39.90"
                     required
                   />
                 </div>
 
                 <div className="organizer-field organizer-field--full">
-                  <label htmlFor="capacity">
-                    Capacidade
-                  </label>
+                  <label htmlFor="capacity">Capacidade</label>
                   <input
                     id="capacity"
                     type="number"
                     min="1"
                     step="1"
                     value={capacity}
-                    onChange={(event) =>
-                      setCapacity(event.target.value)
-                    }
+                    onChange={(event) => setCapacity(event.target.value)}
                     placeholder="150"
                     required
                   />
@@ -444,38 +314,23 @@ export function CreateEvent() {
               </div>
 
               {error && (
-                <div
-                  className="organizer-alert"
-                  role="alert"
-                >
+                <div className="organizer-alert" role="alert">
                   {error}
                 </div>
               )}
 
               <div className="organizer-form-actions">
-                <Link
-                  to="/organizer"
-                  className="organizer-secondary-button"
-                >
+                <Link to="/organizer" className="organizer-secondary-button">
                   Cancelar
                 </Link>
 
-                <button
-                  type="submit"
-                  className="organizer-primary-button"
-                  disabled={creating}
-                >
-                  {creating
-                    ? "Criando..."
-                    : "Criar rascunho"}
+                <button type="submit" className="organizer-primary-button" disabled={creating}>
+                  {creating ? "Criando..." : "Criar rascunho"}
                 </button>
               </div>
             </form>
           ) : (
-            <div className="organizer-locked-step">
-              Selecione um filme para liberar
-              a configuração do evento.
-            </div>
+            <div className="organizer-locked-step">Selecione um filme para liberar a configuração do evento.</div>
           )}
         </section>
       </div>

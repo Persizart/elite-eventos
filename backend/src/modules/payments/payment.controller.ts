@@ -11,9 +11,7 @@ import {
   ReservationNotPayableError,
 } from "./payment.service"
 
-function getRouteParam(
-  param: string | string[] | undefined,
-): string | undefined {
+function getRouteParam(param: string | string[] | undefined): string | undefined {
   if (Array.isArray(param)) {
     return param[0]
   }
@@ -21,19 +19,14 @@ function getRouteParam(
   return param
 }
 
-export async function processPaymentController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function processPaymentController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
     })
   }
 
-  const reservationId = getRouteParam(
-    req.params.id,
-  )
+  const reservationId = getRouteParam(req.params.id)
 
   if (!reservationId) {
     return res.status(400).json({
@@ -51,11 +44,7 @@ export async function processPaymentController(
   }
 
   try {
-    const result = await processPayment(
-      req.user.id,
-      reservationId,
-      parsed.data,
-    )
+    const result = await processPayment(req.user.id, reservationId, parsed.data)
 
     if (!result.approved) {
       return res.status(402).json({
@@ -71,10 +60,7 @@ export async function processPaymentController(
       ticketsIssued: result.ticketsIssued,
     })
   } catch (error) {
-    if (
-      error instanceof
-      PaymentReservationNotFoundError
-    ) {
+    if (error instanceof PaymentReservationNotFoundError) {
       return res.status(404).json({
         message: error.message,
       })
@@ -86,9 +72,7 @@ export async function processPaymentController(
       })
     }
 
-    if (
-      error instanceof ReservationNotPayableError
-    ) {
+    if (error instanceof ReservationNotPayableError) {
       return res.status(409).json({
         message: error.message,
       })

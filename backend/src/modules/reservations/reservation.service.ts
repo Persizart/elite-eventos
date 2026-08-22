@@ -1,7 +1,4 @@
-import {
-  EventStatus,
-  ReservationStatus,
-} from "../../generated/prisma/client"
+import { EventStatus, ReservationStatus } from "../../generated/prisma/client"
 
 import { prisma } from "../../lib/prisma"
 
@@ -21,10 +18,7 @@ export class InsufficientCapacityError extends Error {
   }
 }
 
-export async function createReservation(
-  customerId: string,
-  input: CreateReservationInput,
-) {
+export async function createReservation(customerId: string, input: CreateReservationInput) {
   const event = await prisma.event.findFirst({
     where: {
       id: input.eventId,
@@ -45,9 +39,7 @@ export async function createReservation(
     throw new ReservationEventNotFoundError()
   }
 
-  const expiresAt = new Date(
-    Date.now() + 10 * 60 * 1000,
-  )
+  const expiresAt = new Date(Date.now() + 10 * 60 * 1000)
 
   return prisma.$transaction(async (tx) => {
     const updated = await tx.event.updateMany({
@@ -76,8 +68,7 @@ export async function createReservation(
       throw new InsufficientCapacityError()
     }
 
-    const totalPrice =
-      Number(event.price) * input.quantity
+    const totalPrice = Number(event.price) * input.quantity
 
     const reservation = await tx.reservation.create({
       data: {
@@ -112,9 +103,7 @@ export async function createReservation(
   })
 }
 
-export async function listCustomerReservations(
-  customerId: string,
-) {
+export async function listCustomerReservations(customerId: string) {
   return prisma.reservation.findMany({
     where: {
       customerId,

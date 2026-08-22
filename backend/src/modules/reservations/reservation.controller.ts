@@ -11,19 +11,14 @@ import {
   InsufficientCapacityError,
 } from "./reservation.service"
 
-export async function createReservationController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function createReservationController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
     })
   }
 
-  const parsed = createReservationSchema.safeParse(
-    req.body,
-  )
+  const parsed = createReservationSchema.safeParse(req.body)
 
   if (!parsed.success) {
     return res.status(400).json({
@@ -33,27 +28,20 @@ export async function createReservationController(
   }
 
   try {
-    const reservation = await createReservation(
-      req.user.id,
-      parsed.data,
-    )
+    const reservation = await createReservation(req.user.id, parsed.data)
 
     return res.status(201).json({
       message: "Reserva criada com sucesso",
       reservation,
     })
   } catch (error) {
-    if (
-      error instanceof ReservationEventNotFoundError
-    ) {
+    if (error instanceof ReservationEventNotFoundError) {
       return res.status(404).json({
         message: error.message,
       })
     }
 
-    if (
-      error instanceof InsufficientCapacityError
-    ) {
+    if (error instanceof InsufficientCapacityError) {
       return res.status(409).json({
         message: error.message,
       })
@@ -67,10 +55,7 @@ export async function createReservationController(
   }
 }
 
-export async function listCustomerReservationsController(
-  req: AuthenticatedRequest,
-  res: Response,
-) {
+export async function listCustomerReservationsController(req: AuthenticatedRequest, res: Response) {
   if (!req.user) {
     return res.status(401).json({
       message: "Usuário não autenticado",
@@ -78,8 +63,7 @@ export async function listCustomerReservationsController(
   }
 
   try {
-    const reservations =
-      await listCustomerReservations(req.user.id)
+    const reservations = await listCustomerReservations(req.user.id)
 
     return res.status(200).json({
       reservations,

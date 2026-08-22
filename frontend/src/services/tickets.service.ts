@@ -1,9 +1,6 @@
 import { api } from "./api"
 
-export type TicketStatus =
-  | "VALID"
-  | "USED"
-  | "CANCELLED"
+export type TicketStatus = "VALID" | "USED" | "CANCELLED"
 
 export interface TicketEvent {
   id: string
@@ -25,8 +22,7 @@ export interface CustomerTicket {
   event: TicketEvent
 }
 
-export interface SharedTicket
-  extends CustomerTicket {}
+export interface SharedTicket extends CustomerTicket {}
 
 export async function getMyTickets() {
   const response = await api.get<{
@@ -36,9 +32,7 @@ export async function getMyTickets() {
   return response.data.tickets
 }
 
-export async function createTicketShareLink(
-  ticketId: string,
-) {
+export async function createTicketShareLink(ticketId: string) {
   const response = await api.post<{
     shareToken: string
     sharePath?: string
@@ -47,14 +41,10 @@ export async function createTicketShareLink(
   return response.data
 }
 
-export async function getSharedTicket(
-  shareToken: string,
-) {
+export async function getSharedTicket(shareToken: string) {
   const response = await api.get<{
     ticket: SharedTicket
-  }>(
-    `/tickets/shared/${shareToken}`,
-  )
+  }>(`/tickets/shared/${shareToken}`)
 
   return response.data.ticket
 }

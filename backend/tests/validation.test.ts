@@ -14,7 +14,10 @@ describe("validações de entrada críticas", () => {
 
   it("exige exatamente um método de validação na portaria", () => {
     assert.equal(validateTicketSchema.safeParse({ eventId, manualCode: "ABC123" }).success, true)
-    assert.equal(validateTicketSchema.safeParse({ eventId, validationToken: "token", manualCode: "ABC123" }).success, false)
+    assert.equal(
+      validateTicketSchema.safeParse({ eventId, validationToken: "token", manualCode: "ABC123" }).success,
+      false,
+    )
     assert.equal(validateTicketSchema.safeParse({ eventId }).success, false)
   })
 

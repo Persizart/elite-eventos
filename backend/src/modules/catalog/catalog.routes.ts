@@ -7,11 +7,6 @@ import { searchMoviesController } from "./catalog.controller"
 
 const catalogRoutes = Router()
 
-catalogRoutes.get(
-  "/movies/search",
-  authenticate,
-  authorizeRole("ORGANIZER"),
-  searchMoviesController,
-)
+catalogRoutes.get("/movies/search", authenticate, authorizeRole("ORGANIZER"), searchMoviesController)
 
 export { catalogRoutes }
