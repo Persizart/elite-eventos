@@ -7,6 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "lint:ci": "oxlint --deny-warnings",
+    "typecheck": "tsc -b --pretty false",
+    "quality": "npm run lint:ci && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {

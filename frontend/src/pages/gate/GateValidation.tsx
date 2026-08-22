@@ -72,7 +72,7 @@ export function GateValidation() {
     setScannerEnabled,
   ] = useState(true)
 
-  const user = getStoredUser()
+  const user = useMemo(() => getStoredUser(), [])
 
   const cities = useMemo(
     () =>
@@ -158,7 +158,7 @@ export function GateValidation() {
     }
 
     void loadEvents()
-  }, [navigate])
+  }, [navigate, user])
 
   const sendValidation =
     useCallback(

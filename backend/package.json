@@ -10,7 +10,9 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --require ./tests/windows-userinfo-workaround.cjs --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "quality": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [],
   "author": "",

@@ -104,6 +104,8 @@ export function OrganizerDashboard() {
   const [error, setError] =
     useState("")
 
+  const [openedAt] = useState(() => Date.now())
+
   useEffect(() => {
     if (
       !user ||
@@ -262,7 +264,7 @@ export function OrganizerDashboard() {
       (event) =>
         event.status === "PUBLISHED" &&
         new Date(event.eventDate).getTime() >=
-          Date.now(),
+          openedAt,
     )
     .sort(
       (first, second) =>

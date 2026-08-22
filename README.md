@@ -390,6 +390,18 @@ A seleção de cidade foi adicionada para reduzir a chance de uma portaria valid
 
 Comandos úteis
 
+Qualidade obrigatória antes de commits e pull requests:
+
+```text
+cd backend
+npm run quality
+
+cd ../frontend
+npm run quality
+```
+
+O backend executa tipagem, testes automatizados e build. O frontend trata avisos de lint como falha e executa o build de produção. Consulte `CONTRIBUTING.md` para a convenção de commits e as regras de organização.
+
 Verificar tipos do back-end
 
 cd backend

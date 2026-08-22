@@ -66,6 +66,7 @@ interface LocationPickerProps {
   ) => void
 }
 
+// oxlint-disable-next-line react/only-export-components -- utilitário público mantido junto ao contrato de localização
 export function parseEventLocation(
   value: string,
 ): ParsedLocation {
@@ -134,6 +135,7 @@ export function LocationPicker({
     useState(value.city)
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- sincroniza o rascunho quando o filtro controlado é limpo
     setDraftState(value.state)
     setDraftCity(value.city)
   }, [

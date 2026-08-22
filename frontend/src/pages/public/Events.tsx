@@ -190,8 +190,7 @@ export function Events() {
   }
 
   useEffect(() => {
-    setSearch(queryFromUrl)
-
+    // oxlint-disable-next-line react/set-state-in-effect -- a URL é a fonte do filtro e dispara a busca remota
     void loadEvents(
       queryFromUrl ||
         undefined,

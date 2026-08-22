@@ -1,0 +1,23 @@
+const fullDate = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })
+const time = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" })
+const weekday = new Intl.DateTimeFormat("pt-BR", { weekday: "long" })
+const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit" })
+const month = new Intl.DateTimeFormat("pt-BR", { month: "short" })
+const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })
+
+export const formatFullDate = (value: string) => fullDate.format(new Date(value))
+export const formatTime = (value: string) => time.format(new Date(value))
+export const formatShortWeekday = (value: string) => weekday.format(new Date(value)).toUpperCase()
+export const formatPrice = (value: string | number) => currency.format(Number(value))
+
+export function formatDayMonth(value: string) {
+  const date = new Date(value)
+  return `${day.format(date)} ${month.format(date).replace(".", "").toUpperCase()}`
+}
+
+export function getHighQualityImage(url: string | null) {
+  if (!url) return null
+  return url.includes("image.tmdb.org/t/p/")
+    ? url.replace(/\/t\/p\/[^/]+\//, "/t/p/original/")
+    : url
+}

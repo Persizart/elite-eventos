@@ -53,20 +53,15 @@ export function SharedTicket() {
   const [
     loading,
     setLoading,
-  ] = useState(true)
+  ] = useState(Boolean(shareToken))
 
   const [
     error,
     setError,
-  ] = useState("")
+  ] = useState(shareToken ? "" : "Link de ingresso inválido.")
 
   useEffect(() => {
     if (!shareToken) {
-      setError(
-        "Link de ingresso inválido.",
-      )
-
-      setLoading(false)
       return
     }
 

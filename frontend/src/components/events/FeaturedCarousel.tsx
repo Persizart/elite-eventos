@@ -200,6 +200,7 @@ export function FeaturedCarousel({
         safeEvents.length &&
       safeEvents.length > 0
     ) {
+      // oxlint-disable-next-line react/set-state-in-effect -- normaliza o índice quando a lista remota diminui
       setActiveIndex(0)
     }
   }, [
