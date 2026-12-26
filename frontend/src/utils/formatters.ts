@@ -19,5 +19,5 @@ export function formatDayMonth(value: string) {
 
 export function getHighQualityImage(url: string | null) {
   if (!url) return null
-  return url.includes("image.tmdb.org/t/p/") ? url.replace(/\/t\/p\/[^/]+\//, "/t/p/original/") : url
+  return url.includes("image.tmdb.org/t/p/") ? url.replace(/\/t\/p\/[^/]+\//, "/t/p/w500/") : url
 }

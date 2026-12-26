@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/update-initial-events.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "lint:ci": "oxlint --deny-warnings",

@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes } from "react-router-dom"
 
+import { Events } from "../pages/public/Events"
+
 const Login = lazy(() => import("../pages/public/Login").then((m) => ({ default: m.Login })))
 const Register = lazy(() => import("../pages/public/Register").then((m) => ({ default: m.Register })))
-const Events = lazy(() => import("../pages/public/Events").then((m) => ({ default: m.Events })))
 const EventDetails = lazy(() => import("../pages/public/EventDetails").then((m) => ({ default: m.EventDetails })))
 const SharedTicket = lazy(() => import("../pages/public/SharedTicket").then((m) => ({ default: m.SharedTicket })))
 const Checkout = lazy(() => import("../pages/customer/Checkout").then((m) => ({ default: m.Checkout })))

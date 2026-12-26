@@ -1,0 +1,74 @@
+[
+  {
+    "id": "8021a9ec-374d-47d7-b103-575d57ca008b",
+    "title": "Taxi Driver: Motorista de Táxi",
+    "description": "Veterano de guerra mentalmente instável trabalha como taxista em Nova York. Decadência e desprezo alimentam seu desejo de ação violenta.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/hvJvOYRrF9xxvNzg2Jd9PYWu7c3.jpg",
+    "venue": "Cinema Persi",
+    "city": "Elite dev city",
+    "eventDate": "2027-02-10T22:22:00.000Z",
+    "price": "20",
+    "capacity": 150,
+    "availableCapacity": 147
+  },
+  {
+    "id": "90cf16ee-8539-4717-9da3-5b5d946e9099",
+    "title": "Batman",
+    "description": "Em seu segundo ano de combate ao crime, Batman descobre corrupção em Gotham City que se conecta à sua própria família enquanto enfrenta um serial killer conhecido como Charada.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/wd7b4Nv9QBHDTIjc2m7sr0IUMoh.jpg",
+    "venue": "Cinema Persi",
+    "city": "Elite dev city",
+    "eventDate": "2027-02-22T22:22:00.000Z",
+    "price": "20",
+    "capacity": 150,
+    "availableCapacity": 150
+  },
+  {
+    "id": "231d6d9b-a46a-47f0-a977-abd32d1b98e9",
+    "title": "Scarface",
+    "description": "Após receber residência permanente nos EUA em troca do assassinato de um oficial do governo cubano, Tony Montana se torna chefe do tráfico de drogas em Miami. A pressão da polícia, as guerras com cartéis colombianos e sua própria paranoia servem para alimentar as chamas de sua eventual queda.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/b089YkBDJjOGDQxXkOXBR06Lz2Y.jpg",
+    "venue": "Cinema Persi",
+    "city": "Elite dev city",
+    "eventDate": "2029-10-29T22:22:00.000Z",
+    "price": "20",
+    "capacity": 150,
+    "availableCapacity": 150
+  },
+  {
+    "id": "9e0aab86-763f-4260-ade7-a086c358e5d4",
+    "title": "A Chegada",
+    "description": "Quando seres interplanetários deixam marcas na Terra, a Dra. Louise Banks, uma linguista especialista no assunto, é procurada por militares para traduzir os sinais e desvendar se os alienígenas representam uma ameaça. No entanto, a resposta para todas as perguntas e mistérios coloca em risco  a vida de Louise e a de toda a humanidade.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/3rDwbFpn6z5HJUgDjpfhEePx8VI.jpg",
+    "venue": "Cinema Persi",
+    "city": "Elite dev city",
+    "eventDate": "2029-10-29T22:22:00.000Z",
+    "price": "20",
+    "capacity": 150,
+    "availableCapacity": 150
+  },
+  {
+    "id": "2a288dc8-514a-4c22-ad73-b25b95478454",
+    "title": "O Conde de Monte Cristo",
+    "description": "Fernand Mondego não consegue mais suportar a inveja que possui de Edmond Dantes, por este possuir uma belíssima mulher. Influente, acaba fazendo com que Dantes, um homem pobre e honesto, seja acusado de traição e assassinato, indo parar em uma prisão ilhada e isolada do mundo. Dantes, ao longo dos anos que fica preso, vai perdendo a fé em Deus, até que encontra um padre que também estava preso e tinha um plano de fuga. Ele então escapa da prisão cheio de ódio e sedento por vingança.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/3lvcvLdDIbNgo0QAwI8NPnfkIqS.jpg",
+    "venue": "Cinema Persi",
+    "city": "Elite World City",
+    "eventDate": "2029-10-29T22:22:00.000Z",
+    "price": "100000",
+    "capacity": 150,
+    "availableCapacity": 150
+  },
+  {
+    "id": "45b6db9f-4d2f-46e1-85ee-8e80aa8d10f5",
+    "title": "Perdido em Marte",
+    "description": "O astronauta Mark Watney é enviado a uma missão em Marte. Após uma severa tempestade ele é dado como morto, abandonado pelos colegas e acorda sozinho no misterioso planeta com escassos suprimentos, sem saber como reencontrar os companheiros ou retornar à Terra.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/fG3S4zdgnsaF77tJGK3rA9tHBu4.jpg",
+    "venue": "Cinema Persi",
+    "city": "Guarujá - SP",
+    "eventDate": "2929-10-29T22:22:00.000Z",
+    "price": "20",
+    "capacity": 150,
+    "availableCapacity": 150
+  }
+]

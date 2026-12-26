@@ -14,9 +14,9 @@ describe("formatters", () => {
     expect(formatDayMonth(date)).toBe("27 AGO")
   })
 
-  it("promove imagens da TMDb para a resolução original", () => {
+  it("usa imagens da TMDb em resolução otimizada", () => {
     expect(getHighQualityImage("https://image.tmdb.org/t/p/w500/poster.jpg")).toBe(
-      "https://image.tmdb.org/t/p/original/poster.jpg",
+      "https://image.tmdb.org/t/p/w500/poster.jpg",
     )
     expect(getHighQualityImage("https://example.com/poster.jpg")).toBe("https://example.com/poster.jpg")
     expect(getHighQualityImage(null)).toBeNull()
