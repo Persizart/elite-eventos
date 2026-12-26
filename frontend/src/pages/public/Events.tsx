@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router-dom"
 import { FeaturedCarousel } from "../../components/events/FeaturedCarousel"
 import { LocationPicker, parseEventLocation } from "../../components/events/LocationPicker"
 import { SiteHeader } from "../../components/layout/SiteHeader"
+import initialEvents from "../../data/initial-events.json"
 import { getEvents } from "../../services/events.service"
 import type { EventSummary } from "../../services/events.service"
 import { formatPrice, formatTime, getHighQualityImage } from "../../utils/formatters"
@@ -25,8 +26,15 @@ function getDateParts(value: string) {
 function CenteredMovieImage({ src, title }: { src: string; title: string }) {
   return (
     <div className="showcase-card__image-frame">
-      <img className="showcase-card__image-backdrop" src={src} alt="" aria-hidden="true" />
-      <img className="showcase-card__image-main" src={src} alt={title} />
+      <img
+        className="showcase-card__image-backdrop"
+        src={src}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
+      <img className="showcase-card__image-main" src={src} alt={title} loading="lazy" decoding="async" />
     </div>
   )
 }
@@ -36,9 +44,11 @@ export function Events() {
   const queryFromUrl = searchParams.get("q") ?? ""
   const selectedState = searchParams.get("uf") ?? ""
   const selectedCity = searchParams.get("cidade") ?? ""
-  const [events, setEvents] = useState<EventSummary[]>([])
+  const [events, setEvents] = useState<EventSummary[]>(() =>
+    queryFromUrl ? [] : initialEvents.filter((event) => new Date(event.eventDate).getTime() >= Date.now()),
+  )
   const [search, setSearch] = useState(queryFromUrl)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => events.length === 0)
   const [error, setError] = useState("")
   const [showAllEvents, setShowAllEvents] = useState(false)
 

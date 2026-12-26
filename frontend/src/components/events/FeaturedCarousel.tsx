@@ -60,14 +60,20 @@ export function FeaturedCarousel({ events, children, autoPlayMs = 6500 }: Featur
     >
       {image && (
         <div className="home-hero__artwork" aria-hidden="true">
-          <img className="home-hero__background home-hero__background--fill" src={image} alt="" />
+          <img
+            className="home-hero__background home-hero__background--fill"
+            src={image}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className={`home-hero__mosaic home-hero__mosaic--${artworkImages.length}`}>
             {artworkImages.map((item) => (
               <div
                 key={item.id}
                 className={item.active ? "home-hero__mosaic-panel is-active" : "home-hero__mosaic-panel"}
               >
-                <img src={item.src} alt="" />
+                <img src={item.src} alt="" loading={item.active ? "eager" : "lazy"} decoding="async" />
               </div>
             ))}
           </div>
