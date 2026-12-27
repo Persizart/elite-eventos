@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { formatFullDate, formatPrice, formatTime, getHighQualityImage } from "../../utils/formatters"
+import { formatFullDate, formatPrice, formatTime, getHighQualityImage, posterSources } from "../../utils/formatters"
 import "./FeaturedCarousel.css"
 
 export interface FeaturedEvent {
@@ -65,10 +65,17 @@ export function FeaturedCarousel({
       )}
       <div className="persi-hero__feature" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
         <Link className="persi-hero__images" aria-label={"Ver ingressos de " + event.title} to={"/events/" + event.id}>
+          <span
+            aria-hidden="true"
+            className="persi-hero__backdrop"
+            style={{ backgroundImage: "url(" + JSON.stringify(getHighQualityImage(event.posterUrl)) + ")" }}
+          />
           {events.map((item, i) => (
             <img
               key={item.id}
               src={getHighQualityImage(item.posterUrl) ?? undefined}
+              srcSet={posterSources(item.posterUrl)}
+              sizes={compact ? "(max-width: 760px) 300px, 465px" : "(max-width: 680px) 180px, 300px"}
               alt=""
               className={i === current ? "is-active" : ""}
               loading={i === 0 ? "eager" : "lazy"}

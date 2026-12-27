@@ -38,13 +38,20 @@
   height: clamp(260px, 31vw, 440px);
   background: #31251f;
 }
+.persi-hero__backdrop {
+  position: absolute;
+  inset: -32px;
+  background: center/cover no-repeat;
+  filter: blur(28px) brightness(0.55);
+  pointer-events: none;
+}
 .persi-hero__images img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
+  object-fit: contain;
+  object-position: center;
   opacity: 0;
   transition: opacity 650ms ease;
 }
@@ -82,8 +89,7 @@
   gap: 9px;
   flex-shrink: 0;
 }
-.persi-hero__controls button,
-.popular-controls button {
+.persi-hero__controls button {
   display: grid;
   place-items: center;
   width: 38px;
@@ -95,8 +101,7 @@
   background: transparent;
   font-size: 19px;
 }
-.persi-hero__controls button:hover,
-.popular-controls button:hover {
+.persi-hero__controls button:hover {
   background: #e9ded0;
 }
 .persi-hero__controls span {
