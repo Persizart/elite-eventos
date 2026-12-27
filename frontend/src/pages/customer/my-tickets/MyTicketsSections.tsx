@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 
 import type { CustomerTicket } from "../../../services/tickets.service"
 import { formatNumericDate, formatTime, getHighQualityImage } from "../../../utils/formatters"
-import { getStatusClass, getStatusLabel } from "./ticketModel"
+import { getTicketTab, getStatusClass, getStatusLabel } from "./ticketModel"
 import type { TicketTab } from "./ticketModel"
 
 const BackIcon = () => (
@@ -33,8 +33,8 @@ export function TicketsHeader({ name }: { name?: string }) {
   return (
     <header className="my-tickets-topbar">
       <Link to="/events" className="my-tickets-brand">
-        <span className="my-tickets-brand__mark">E</span>
-        <span>Elite Eventos</span>
+        <span className="my-tickets-brand__mark">P</span>
+        <span>Persi Eventos</span>
       </Link>
       <div className="my-tickets-topbar__account">
         <div className="my-tickets-avatar">{name?.charAt(0).toUpperCase() ?? "E"}</div>
@@ -49,11 +49,10 @@ export function TicketsSidebar({ name, email, onLogout }: { name?: string; email
     <aside className="my-tickets-sidebar">
       <Link to="/events" className="my-tickets-back">
         <BackIcon />
-        Voltar para a página principal
+        Explorar eventos
       </Link>
       <div className="my-tickets-user">
-        <h2>Olá, {name?.split(" ")[0] ?? "cliente"} :)</h2>
-        <p>Essa é a sua conta.</p>
+        <span>{name}</span>
         <div className="my-tickets-user__email">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -62,19 +61,7 @@ export function TicketsSidebar({ name, email, onLogout }: { name?: string; email
           <span>{email}</span>
         </div>
       </div>
-      <nav className="my-tickets-menu">
-        <Link to="/my-tickets" className="my-tickets-menu__item is-active">
-          <TicketIcon />
-          Meus ingressos
-        </Link>
-        <Link to="/events" className="my-tickets-menu__item">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8" />
-            <path d="m10 9 5 3-5 3V9Z" />
-          </svg>
-          Eventos
-        </Link>
-      </nav>
+
       <button type="button" className="my-tickets-logout" onClick={onLogout}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10" />
@@ -87,8 +74,8 @@ export function TicketsSidebar({ name, email, onLogout }: { name?: string; email
 
 export function TicketTabs({ active, onChange }: { active: TicketTab; onChange: (tab: TicketTab) => void }) {
   const tabs: Array<{ id: TicketTab; label: string }> = [
-    { id: "ACTIVE", label: "Ativos" },
-    { id: "HISTORY", label: "Histórico" },
+    { id: "ACTIVE", label: "Próximos" },
+    { id: "HISTORY", label: "Anteriores" },
     { id: "CANCELLED", label: "Cancelados" },
   ]
   return (
@@ -130,7 +117,7 @@ export function TicketCard({ ticket, expanded, shareLink, sharing, onToggle, onS
           {image ? (
             <img src={image} alt={ticket.event.title} />
           ) : (
-            <div className="my-ticket-order__poster-placeholder">E</div>
+            <div className="my-ticket-order__poster-placeholder">P</div>
           )}
         </div>
         <div className="my-ticket-order__info">
@@ -157,12 +144,16 @@ export function TicketCard({ ticket, expanded, shareLink, sharing, onToggle, onS
             <span className={`my-ticket-status ${getStatusClass(ticket)}`}>{getStatusLabel(ticket)}</span>
           </div>
         </div>
-        <button type="button" className="my-ticket-details-button" onClick={onToggle}>
+        <button type="button" aria-expanded={expanded} className="my-ticket-details-button" onClick={onToggle}>
           <span>{expanded ? "Ocultar detalhes" : "Ver detalhes"}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 6 6 6-6 6" />
           </svg>
         </button>
+        <div className="my-ticket-qr">
+          <img src={ticket.qrCodeDataUrl} alt={`QR Code do ingresso ${ticket.ticketNumber}`} />
+          <span>{getTicketTab(ticket) === "ACTIVE" ? "Apresente na entrada" : getStatusLabel(ticket)}</span>
+        </div>
       </div>
       {expanded && (
         <div className="my-ticket-order__details">
@@ -176,10 +167,7 @@ export function TicketCard({ ticket, expanded, shareLink, sharing, onToggle, onS
               <strong>{ticket.ticketNumber}</strong>
             </div>
           </div>
-          <div className="my-ticket-qr">
-            <img src={ticket.qrCodeDataUrl} alt={`QR Code do ingresso ${ticket.ticketNumber}`} />
-            <span>Apresente este código na entrada</span>
-          </div>
+
           <div className="my-ticket-share">
             {!shareLink ? (
               <button type="button" disabled={sharing} onClick={onShare}>

@@ -8,7 +8,30 @@ import { Link, useNavigate } from "react-router-dom"
 
 import { getStoredUser, login } from "../../services/auth.service"
 
+import initial from "../../data/initial-events.json"
+import { getEvents, type EventSummary } from "../../services/events.service"
+import { FeaturedCarousel } from "../../components/events/FeaturedCarousel"
 import "./Login.css"
+
+function LoginEvents() {
+  const [events, setEvents] = useState<EventSummary[]>(() =>
+    initial.filter((e) => Date.parse(e.eventDate) > Date.now()),
+  )
+  useEffect(() => {
+    let alive = true
+    getEvents()
+      .then((rows) => {
+        if (alive) setEvents(rows)
+      })
+      .catch(() => {
+        /* Keep the last public schedule available. */
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
+  return <FeaturedCarousel events={events.filter((e) => e.posterUrl).slice(0, 6)} compact />
+}
 
 function getRedirectPath(role?: string) {
   if (role === "ORGANIZER") {
@@ -75,32 +98,20 @@ export function Login() {
       <header className="login-topbar">
         <div className="login-topbar__inner">
           <Link to="/events" className="brand brand--large">
-            <span className="brand__mark">E</span>
+            <span className="brand__mark">P</span>
 
-            <span className="brand__name">Elite Eventos</span>
+            <span className="brand__name">Persi Eventos</span>
           </Link>
+          <Link to="/events">Explorar eventos</Link>
         </div>
       </header>
 
       <section className="login-stage">
         <div className="login-card">
-          <div className="login-card__icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 1 8 6 8-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-
           <div className="login-card__body">
             <h1>Entrar na sua conta</h1>
 
-            <p>Use seu e-mail e senha para acessar o Elite Eventos.</p>
+            <p>Acesse seus ingressos e acompanhe seus eventos.</p>
 
             <form onSubmit={handleSubmit} className="login-form">
               <div>
@@ -138,23 +149,18 @@ export function Login() {
               )}
 
               <button type="submit" disabled={loading}>
-                {loading ? "Entrando..." : "Continuar"}
+                {loading ? "Entrando..." : "Entrar"}
               </button>
             </form>
 
             <div className="login-register">
               <span>Ainda não tem uma conta?</span>
 
-              <Link to="/register">Cadastre-se</Link>
+              <Link to="/register">Criar conta</Link>
             </div>
           </div>
-
-          <div className="login-card__footer">
-            <span>Prefere voltar?</span>
-
-            <Link to="/events">Ver eventos</Link>
-          </div>
         </div>
+        <LoginEvents />
       </section>
     </div>
   )

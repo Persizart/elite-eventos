@@ -24,8 +24,8 @@ export function CheckoutHeader({ eventId }: { eventId?: string }) {
     <header className="checkout-topbar">
       <div className="checkout-topbar__inner">
         <Link to="/events" className="checkout-brand">
-          <span className="checkout-brand__mark">E</span>
-          <span>Elite Eventos</span>
+          <span className="checkout-brand__mark">P</span>
+          <span>Persi Eventos</span>
         </Link>
         {eventId && (
           <Link to={`/events/${eventId}`} className="checkout-back">
@@ -122,7 +122,7 @@ export function TicketSelection({
       </div>
       <div className="checkout-event-selection">
         <div className="checkout-event-poster">
-          {image ? <img src={image} alt={event.title} /> : <div className="checkout-event-poster__empty">E</div>}
+          {image ? <img src={image} alt={event.title} /> : <div className="checkout-event-poster__empty">P</div>}
         </div>
         <div className="checkout-event-information">
           <h3>{event.title}</h3>
@@ -302,7 +302,7 @@ export function OrderSummary({
     <aside className="checkout-summary-column">
       <div className="checkout-event-summary">
         <div className="checkout-event-summary__image">
-          {image ? <img src={image} alt={event.title} /> : <div>E</div>}
+          {image ? <img src={image} alt={event.title} /> : <div>P</div>}
         </div>
         <div>
           <strong>{event.title}</strong>

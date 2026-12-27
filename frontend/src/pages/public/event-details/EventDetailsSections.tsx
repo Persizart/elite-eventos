@@ -60,7 +60,7 @@ export function EventHero({ event }: { event: EventDetails }) {
           {imageUrl ? (
             <img src={imageUrl} alt={`Cartaz de ${event.title}`} />
           ) : (
-            <div className="event-detail-hero__placeholder">Elite Eventos</div>
+            <div className="event-detail-hero__placeholder">Persi Eventos</div>
           )}
         </div>
       </div>

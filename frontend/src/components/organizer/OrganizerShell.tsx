@@ -67,9 +67,9 @@ export function OrganizerShell({ children, active }: OrganizerShellProps) {
     <div className="organizer-shell">
       <aside className="organizer-sidebar">
         <Link to="/organizer" className="organizer-sidebar__brand">
-          <span>E</span>
+          <span>P</span>
           <div>
-            <strong>Elite Eventos</strong>
+            <strong>Persi Eventos</strong>
             <small>Gestão de eventos</small>
           </div>
         </Link>

@@ -174,7 +174,7 @@ export function EditEvent() {
       <div className="organizer-edit-layout">
         <aside className="organizer-panel organizer-edit-summary">
           <div className="organizer-edit-summary__poster">
-            {event.posterUrl ? <img src={event.posterUrl} alt={event.title} /> : <span>E</span>}
+            {event.posterUrl ? <img src={event.posterUrl} alt={event.title} /> : <span>P</span>}
           </div>
 
           <span className={`organizer-status organizer-status--${event.status.toLowerCase()}`}>

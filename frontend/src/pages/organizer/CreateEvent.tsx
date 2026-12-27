@@ -207,7 +207,7 @@ export function CreateEvent() {
                 {selectedMovie.posterUrl ? (
                   <img src={selectedMovie.posterUrl} alt={selectedMovie.title} />
                 ) : (
-                  <span>E</span>
+                  <span>P</span>
                 )}
               </div>
 

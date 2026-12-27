@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom"
 
 import { getStoredUser } from "../../services/auth.service"
 
-export function SiteHeader() {
+export function SiteHeader({ cities = false }: { cities?: boolean } = {}) {
   const navigate = useNavigate()
 
   const user = getStoredUser()
@@ -34,18 +34,32 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/events" className="site-brand" aria-label="Elite Eventos">
+        <Link to="/events" className="site-brand" aria-label="Persi Eventos">
           <span className="site-brand__mark" aria-hidden="true">
-            <span>E</span>
+            <span>P</span>
           </span>
 
-          <span className="site-brand__text">Elite Eventos</span>
+          <span className="site-brand__text">Persi Eventos</span>
         </Link>
 
         <nav className="site-nav">
           <Link to="/events" className="site-nav__link">
-            Eventos
+            Explorar
           </Link>
+          {cities && (
+            <button
+              className="city-link"
+              type="button"
+              onClick={() => document.querySelector<HTMLButtonElement>("#location-filter button")?.click()}
+            >
+              Cidades
+            </button>
+          )}
+          {!user && (
+            <Link to="/my-tickets" className="site-nav__link">
+              Meus ingressos
+            </Link>
+          )}
 
           {user?.role === "ORGANIZER" && (
             <>
