@@ -144,7 +144,7 @@ export function LocationPicker({ events, value, onChange }: LocationPickerProps)
       : value.city
     : value.state
       ? value.state
-      : "Todos os lugares"
+      : "Cidades"
 
   function handleApply() {
     onChange({
@@ -168,7 +168,19 @@ export function LocationPicker({ events, value, onChange }: LocationPickerProps)
   }
 
   return (
-    <div className="elite-location-picker" ref={rootRef}>
+    <div
+      className="elite-location-picker"
+      ref={rootRef}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false)
+          rootRef.current?.querySelector("button")?.focus()
+        }
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
       <button
         type="button"
         className="elite-location-picker__trigger"

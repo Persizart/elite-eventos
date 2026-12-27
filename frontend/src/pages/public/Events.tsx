@@ -53,6 +53,7 @@ function EventResults() {
   const [events, setEvents] = useState<EventSummary[]>(() =>
     queryFromUrl ? [] : initialEvents.filter((event) => new Date(event.eventDate).getTime() >= Date.now()),
   )
+  const [searchOpen, setSearchOpen] = useState(false)
   const [search, setSearch] = useState(queryFromUrl)
   const [loading, setLoading] = useState(() => events.length === 0)
   const [error, setError] = useState("")
@@ -90,6 +91,7 @@ function EventResults() {
 
   function handleSearch(formEvent: FormEvent) {
     formEvent.preventDefault()
+    setSearchOpen(false)
     const next = new URLSearchParams(searchParams)
     const value = search.trim()
     if (value === queryFromUrl.trim()) {
@@ -111,22 +113,56 @@ function EventResults() {
   }
 
   const discovery = (
-    <div className="hero-discovery">
-      <form className="hero-search" onSubmit={handleSearch}>
-        <span className="hero-search__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="m21 21-4.4-4.4m2.4-5.6a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+    <>
+      <div
+        className="nav-search"
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            setSearchOpen(false)
+            e.currentTarget.querySelector("button")?.focus()
+          }
+        }}
+      >
+        <button
+          type="button"
+          className="search-toggle"
+          aria-label="Abrir busca"
+          aria-expanded={searchOpen}
+          onClick={() => setSearchOpen((v) => !v)}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10.5" cy="10.5" r="7.5" />
+            <path d="m16 16 5 5" />
           </svg>
-        </span>
-        <input
-          type="search"
-          placeholder="Buscar evento ou cidade"
-          aria-label="Buscar eventos"
-          value={search}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
-        />
-        <button type="submit">Buscar</button>
-      </form>
+        </button>
+        {searchOpen && (
+          <form role="search" className="nav-search-panel" onSubmit={handleSearch}>
+            <input
+              ref={(input) => {
+                if (input && document.activeElement !== input) input.focus()
+              }}
+              type="search"
+              placeholder="Buscar evento ou cidade"
+              aria-label="Buscar eventos"
+              value={search}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
+            />
+            <button type="submit">Buscar</button>
+          </form>
+        )}
+      </div>
       <div className="hero-locations" id="location-filter">
         <LocationPicker
           events={events}
@@ -134,20 +170,19 @@ function EventResults() {
           onChange={(value) => handleLocationChange(value.state, value.city)}
         />
       </div>
-    </div>
+    </>
   )
 
   return (
     <div className="home-shell">
-      <SiteHeader cities />
+      <SiteHeader>{discovery}</SiteHeader>
       <main className="home-main">
         {!loading && featuredEvents.length > 0 ? (
-          <FeaturedCarousel events={featuredEvents}>{discovery}</FeaturedCarousel>
+          <FeaturedCarousel events={featuredEvents} />
         ) : (
           <section className="persi-hero">
             <div className="persi-hero__intro">
               <h1>O próximo evento começa aqui.</h1>
-              {discovery}
             </div>
           </section>
         )}
