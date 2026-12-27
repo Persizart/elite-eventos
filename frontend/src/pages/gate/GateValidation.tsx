@@ -185,9 +185,9 @@ export function GateValidation() {
       <header className="gate-header">
         <div className="gate-header__inner">
           <div className="gate-brand">
-            <span>E</span>
+            <span>P</span>
             <div>
-              <strong>Elite Eventos</strong>
+              <strong>Persi Eventos</strong>
               <small>Operação de acesso</small>
             </div>
           </div>

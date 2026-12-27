@@ -81,7 +81,7 @@ function OrganizerEventRow({ event, actions }: { event: OrganizerEvent; actions:
   return (
     <article className="organizer-event-row">
       <div className="organizer-event-row__poster">
-        {event.posterUrl ? <img src={event.posterUrl} alt={event.title} /> : <span>E</span>}
+        {event.posterUrl ? <img src={event.posterUrl} alt={event.title} /> : <span>P</span>}
       </div>
       <div className="organizer-event-row__main">
         <div className="organizer-event-row__topline">
@@ -168,7 +168,7 @@ export function DashboardSide({ events }: { events: OrganizerEvent[] }) {
             return (
               <Link key={event.id} to={`/events/${event.id}`} className="organizer-upcoming-item">
                 <div className="organizer-upcoming-item__poster">
-                  {event.posterUrl ? <img src={event.posterUrl} alt="" /> : <span>E</span>}
+                  {event.posterUrl ? <img src={event.posterUrl} alt="" /> : <span>P</span>}
                 </div>
                 <div>
                   <strong>{event.title}</strong>

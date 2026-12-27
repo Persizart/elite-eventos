@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 
 import { FeaturedCarousel } from "../../components/events/FeaturedCarousel"
+import { PopularEvents } from "../../components/events/PopularEvents"
 import { LocationPicker, parseEventLocation } from "../../components/events/LocationPicker"
 import { SiteHeader } from "../../components/layout/SiteHeader"
 import initialEvents from "../../data/initial-events.json"
@@ -10,6 +11,7 @@ import { getEvents } from "../../services/events.service"
 import type { EventSummary } from "../../services/events.service"
 import { formatPrice, formatTime, getHighQualityImage } from "../../utils/formatters"
 import "./Events.css"
+import "./PersiHome.css"
 
 const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "short" })
 const weekdayFormatter = new Intl.DateTimeFormat("pt-BR", { weekday: "short" })
@@ -26,20 +28,16 @@ function getDateParts(value: string) {
 function CenteredMovieImage({ src, title }: { src: string; title: string }) {
   return (
     <div className="showcase-card__image-frame">
-      <img
-        className="showcase-card__image-backdrop"
-        src={src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-      />
       <img className="showcase-card__image-main" src={src} alt={title} loading="lazy" decoding="async" />
     </div>
   )
 }
 
 export function Events() {
+  const [params] = useSearchParams()
+  return <EventResults key={params.get("q") ?? ""} />
+}
+function EventResults() {
   const [searchParams, setSearchParams] = useSearchParams()
   const queryFromUrl = searchParams.get("q") ?? ""
   const selectedState = searchParams.get("uf") ?? ""
@@ -56,7 +54,12 @@ export function Events() {
     let active = true
     getEvents(queryFromUrl || undefined)
       .then((result) => active && setEvents(result))
-      .catch(() => active && setError("Não foi possível carregar os eventos."))
+      .catch(() => {
+        if (active) {
+          if (queryFromUrl) setEvents([])
+          setError("Não foi possível atualizar os eventos.")
+        }
+      })
       .finally(() => active && setLoading(false))
     return () => {
       active = false
@@ -74,10 +77,7 @@ export function Events() {
     [events, selectedCity, selectedState],
   )
 
-  const featuredEvents = useMemo(
-    () => visibleEvents.filter((event) => Boolean(event.posterUrl)).slice(0, 5),
-    [visibleEvents],
-  )
+  const featuredEvents = useMemo(() => visibleEvents.filter((event) => Boolean(event.posterUrl)), [visibleEvents])
   const catalogEvents = showAllEvents ? visibleEvents : visibleEvents.slice(0, 4)
 
   function handleSearch(formEvent: FormEvent) {
@@ -90,8 +90,6 @@ export function Events() {
     }
     if (value) next.set("q", value)
     else next.delete("q")
-    setLoading(true)
-    setError("")
     setSearchParams(next)
   }
 
@@ -114,49 +112,43 @@ export function Events() {
         </span>
         <input
           type="search"
-          placeholder="Busque por evento, artista ou cidade"
+          placeholder="Buscar evento ou cidade"
           aria-label="Buscar eventos"
           value={search}
           onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
         />
-        <button type="submit">Explorar eventos</button>
+        <button type="submit">Buscar</button>
       </form>
-      <div className="hero-locations">
+      <div className="hero-locations" id="location-filter">
         <LocationPicker
           events={events}
           value={{ state: selectedState, city: selectedCity }}
           onChange={(value) => handleLocationChange(value.state, value.city)}
         />
-        <span>São Paulo</span>
-        <span>Rio de Janeiro</span>
       </div>
     </div>
   )
 
   return (
     <div className="home-shell">
-      <SiteHeader />
+      <SiteHeader cities />
       <main className="home-main">
         {!loading && featuredEvents.length > 0 ? (
           <FeaturedCarousel events={featuredEvents}>{discovery}</FeaturedCarousel>
         ) : (
-          <section className="home-hero home-hero--empty">
-            <div className="home-hero__content">
-              <div className="home-hero__discovery">
-                <h1>
-                  Viva o que
-                  <br />
-                  acontece agora.
-                </h1>
-                {discovery}
-              </div>
+          <section className="persi-hero">
+            <div className="persi-hero__intro">
+              <h1>O próximo evento começa aqui.</h1>
+              {discovery}
             </div>
           </section>
         )}
 
+        {!loading && featuredEvents.length > 1 && <PopularEvents events={featuredEvents} />}
+
         <section id="event-catalog" className="events-showcase">
           <header className="showcase-heading">
-            <h2>Em destaque</h2>
+            <h2>Catálogo de eventos</h2>
             {visibleEvents.length > 4 && (
               <button type="button" onClick={() => setShowAllEvents((value) => !value)} aria-expanded={showAllEvents}>
                 <span>{showAllEvents ? "Mostrar menos" : "Ver todos os eventos"}</span>
@@ -189,7 +181,7 @@ export function Events() {
                     {image ? (
                       <CenteredMovieImage src={image} title={event.title} />
                     ) : (
-                      <div className="showcase-card__placeholder">Elite Eventos</div>
+                      <div className="showcase-card__placeholder">Persi Eventos</div>
                     )}
                     <div className="showcase-card__shade" />
                     <span className="showcase-card__date">
@@ -219,15 +211,14 @@ export function Events() {
           {visibleEvents.length > 0 && (
             <section className="weekly-agenda">
               <header>
-                <h2>Agenda da semana</h2>
-                <span>Ver agenda completa →</span>
+                <h2>Agenda de eventos</h2>
               </header>
               <div>
                 {visibleEvents.slice(0, 8).map((event, index) => {
                   const date = getDateParts(event.eventDate)
                   return (
                     <Link className={index === 0 ? "is-current" : ""} key={event.id} to={`/events/${event.id}`}>
-                      <span>{index === 0 ? "Hoje" : date.weekday}</span>
+                      <span>{date.weekday}</span>
                       <strong>
                         {date.day} {date.month}
                       </strong>
@@ -239,7 +230,7 @@ export function Events() {
           )}
         </section>
 
-        <section className="service-promises" aria-label="Benefícios Elite Eventos">
+        <section className="service-promises" aria-label="Benefícios Persi Eventos">
           <article>
             <span>✓</span>
             <div>

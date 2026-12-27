@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-
 import { formatFullDate, formatPrice, formatTime, getHighQualityImage } from "../../utils/formatters"
 import "./FeaturedCarousel.css"
 
@@ -15,118 +14,95 @@ export interface FeaturedEvent {
   price: number | string
 }
 
-interface FeaturedCarouselProps {
+export function FeaturedCarousel({
+  events,
+  children,
+  compact = false,
+}: {
   events: FeaturedEvent[]
-  children: ReactNode
-  autoPlayMs?: number
-}
-
-export function FeaturedCarousel({ events, children, autoPlayMs = 6500 }: FeaturedCarouselProps) {
-  const safeEvents = useMemo(() => events.filter(Boolean), [events])
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const currentIndex = safeEvents.length ? activeIndex % safeEvents.length : 0
-  const event = safeEvents[currentIndex]
+  children?: ReactNode
+  compact?: boolean
+}) {
+  const [index, setIndex] = useState(0)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const paused = hovered || focused
+  const current = events.length ? index % events.length : 0
+  const event = events[current]
 
   useEffect(() => {
-    if (paused || safeEvents.length < 2 || autoPlayMs <= 0) return
-    const timer = window.setInterval(() => setActiveIndex((value) => value + 1), autoPlayMs)
+    if (paused || events.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => setIndex((i) => (i + 1) % events.length), 6500)
     return () => window.clearInterval(timer)
-  }, [autoPlayMs, paused, safeEvents.length])
+  }, [paused, events.length])
 
   if (!event) return null
-  const image = getHighQualityImage(event.posterUrl)
-  const artworkEvents =
-    safeEvents.length < 3
-      ? safeEvents
-      : [-1, 0, 1].map((offset) => safeEvents[(currentIndex + offset + safeEvents.length) % safeEvents.length])
-  const artworkImages = artworkEvents
-    .map((item) => ({ id: item.id, src: getHighQualityImage(item.posterUrl), active: item.id === event.id }))
-    .filter((item): item is { id: string; src: string; active: boolean } => Boolean(item.src))
-
-  function move(direction: -1 | 1) {
-    setActiveIndex((value) => (value + direction + safeEvents.length) % safeEvents.length)
-  }
+  const move = (direction: number) => setIndex((i) => (i + direction + events.length) % events.length)
 
   return (
     <section
-      className="home-hero"
-      aria-roledescription="carrossel"
+      className={compact ? "login-slides" : "persi-hero"}
       aria-label="Eventos em destaque"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      aria-roledescription="carrossel"
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
+      }}
     >
-      {image && (
-        <div className="home-hero__artwork" aria-hidden="true">
-          <img
-            className="home-hero__background home-hero__background--fill"
-            src={image}
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className={`home-hero__mosaic home-hero__mosaic--${artworkImages.length}`}>
-            {artworkImages.map((item) => (
-              <div
-                key={item.id}
-                className={item.active ? "home-hero__mosaic-panel is-active" : "home-hero__mosaic-panel"}
-              >
-                <img src={item.src} alt="" loading={item.active ? "eager" : "lazy"} decoding="async" />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-      <div className="home-hero__overlay" />
-
-      <div className="home-hero__content">
-        <div className="home-hero__discovery">
+      {!compact && (
+        <div className="persi-hero__intro">
+          <p className="persi-eyebrow">
+            Agenda cultural <span>/</span> Brasil
+          </p>
           <h1>
-            Viva o que
+            O próximo evento
             <br />
-            acontece agora.
+            começa aqui.
           </h1>
+          <p className="persi-hero__description">Descubra sessões, experiências e eventos perto de você.</p>
           {children}
         </div>
-
-        <div className="home-hero__event">
-          <span className="home-hero__eyebrow">Em destaque</span>
-          <h2>{event.title}</h2>
-          <p className="home-hero__date">
-            {formatFullDate(event.eventDate)}, {formatTime(event.eventDate)}
-          </p>
-          <p className="home-hero__place">
-            {event.venue}
-            <small>{event.city}</small>
-          </p>
-          <Link to={`/events/${event.id}`} className="home-hero__cta">
-            Ver ingressos
-          </Link>
-          <p className="home-hero__price">
-            A partir de <strong>{formatPrice(event.price)}</strong>
-          </p>
+      )}
+      <div className="persi-hero__feature" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+        <Link className="persi-hero__images" aria-label={"Ver ingressos de " + event.title} to={"/events/" + event.id}>
+          {events.map((item, i) => (
+            <img
+              key={item.id}
+              src={getHighQualityImage(item.posterUrl) ?? undefined}
+              alt=""
+              className={i === current ? "is-active" : ""}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+          ))}
+        </Link>
+        <div className="persi-hero__caption">
+          <div key={event.id} className="persi-hero__caption-copy">
+            <span className="persi-eyebrow">Em destaque</span>
+            <Link to={`/events/${event.id}`}>{event.title}</Link>
+            <small>
+              {formatFullDate(event.eventDate)} · {formatTime(event.eventDate)} · {event.venue} · {event.city}
+            </small>
+            <small>
+              A partir de {formatPrice(event.price)} · <Link to={"/events/" + event.id}>Ver ingressos →</Link>
+            </small>
+          </div>
+          {events.length > 1 && (
+            <div className="persi-hero__controls">
+              <button type="button" onClick={() => move(-1)} aria-label="Destaque anterior">
+                ←
+              </button>
+              <span>
+                {current + 1} / {events.length}
+              </span>
+              <button type="button" onClick={() => move(1)} aria-label="Próximo destaque">
+                →
+              </button>
+            </div>
+          )}
         </div>
       </div>
-
-      {safeEvents.length > 1 && (
-        <div className="home-hero__navigation">
-          <button type="button" onClick={() => move(-1)} aria-label="Evento anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <span>
-            {String(currentIndex + 1).padStart(2, "0")} / {String(safeEvents.length).padStart(2, "0")}
-          </span>
-          <button type="button" onClick={() => move(1)} aria-label="Próximo evento">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m9 6 6 6-6 6" />
-            </svg>
-          </button>
-        </div>
-      )}
     </section>
   )
 }

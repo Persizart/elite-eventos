@@ -58,9 +58,9 @@ export function Register() {
       <header className="login-topbar">
         <div className="login-topbar__inner">
           <Link to="/events" className="brand brand--large">
-            <span className="brand__mark">E</span>
+            <span className="brand__mark">P</span>
 
-            <span className="brand__name">Elite Eventos</span>
+            <span className="brand__name">Persi Eventos</span>
           </Link>
         </div>
       </header>

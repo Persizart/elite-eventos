@@ -14,8 +14,9 @@ export function MyTickets() {
         <TicketsSidebar name={tickets.user?.name} email={tickets.user?.email} onLogout={tickets.handleLogout} />
         <main className="my-tickets-content">
           <section className="my-tickets-heading">
+            <strong>Minha conta / Ingressos</strong>
             <h1>Meus ingressos</h1>
-            <p>Aqui ficam seus ingressos comprados. Navegue pelas abas para encontrar seus acessos.</p>
+            <p>Seus ingressos e eventos em um só lugar.</p>
           </section>
           <TicketTabs active={tickets.activeTab} onChange={tickets.setActiveTab} />
           {tickets.loading && <div className="my-tickets-state">Carregando ingressos...</div>}

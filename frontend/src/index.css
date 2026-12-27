@@ -1571,7 +1571,7 @@ img {
    PÁGINAS ANTIGAS / ORGANIZADOR / CHECKOUT / GATE
    ========================================================= */
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) {
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page) {
   width: min(calc(100% - 48px), 1050px);
 
   margin: 0 auto;
@@ -1579,7 +1579,8 @@ main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) {
   padding: 48px 0 90px;
 }
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) > header {
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page)
+  > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1593,7 +1594,8 @@ main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) > header {
   border-bottom: 1px solid #e4e7eb;
 }
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) article {
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page)
+  article {
   margin-bottom: 18px;
 
   padding: 22px;
@@ -1605,21 +1607,24 @@ main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) article {
   border-radius: 12px;
 }
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) form {
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page) form {
   display: grid;
 
   gap: 14px;
 }
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) form > div {
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page)
+  form
+  > div {
   display: grid;
 
   gap: 6px;
 }
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) input,
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) select,
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) textarea {
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page) input,
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page) select,
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page)
+  textarea {
   width: 100%;
 
   min-height: 44px;
@@ -1635,7 +1640,7 @@ main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) textarea {
   outline: none;
 }
 
-main:not(.events-page):not(.tickets-page):not(.shared-ticket-page) button,
+main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets-page):not(.shared-ticket-page) button,
 .button-link {
   min-height: 42px;
 
