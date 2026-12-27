@@ -1,8 +1,9 @@
+import type { ReactNode } from "react"
 import { Link, useNavigate } from "react-router-dom"
 
 import { getStoredUser } from "../../services/auth.service"
 
-export function SiteHeader({ cities = false }: { cities?: boolean } = {}) {
+export function SiteHeader({ children }: { children?: ReactNode }) {
   const navigate = useNavigate()
 
   const user = getStoredUser()
@@ -46,15 +47,7 @@ export function SiteHeader({ cities = false }: { cities?: boolean } = {}) {
           <Link to="/events" className="site-nav__link">
             Explorar
           </Link>
-          {cities && (
-            <button
-              className="city-link"
-              type="button"
-              onClick={() => document.querySelector<HTMLButtonElement>("#location-filter button")?.click()}
-            >
-              Cidades
-            </button>
-          )}
+          {children}
           {!user && (
             <Link to="/my-tickets" className="site-nav__link">
               Meus ingressos
