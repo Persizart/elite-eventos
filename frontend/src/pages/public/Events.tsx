@@ -27,12 +27,12 @@ function getDateParts(value: string) {
 
 function CenteredMovieImage({ src, title }: { src: string; title: string }) {
   return (
-    <div className="showcase-card__image-frame">
+    <div className="listing__image-frame">
       <img
-        className="showcase-card__image-main"
+        className="listing__image-main"
         src={src}
         srcSet={posterSources(src)}
-        sizes="(max-width: 680px) 95vw, (max-width: 900px) 46vw, 335px"
+        sizes="260px"
         alt={title}
         loading="lazy"
         decoding="async"
@@ -87,7 +87,7 @@ function EventResults() {
   )
 
   const featuredEvents = useMemo(() => visibleEvents.filter((event) => Boolean(event.posterUrl)), [visibleEvents])
-  const catalogEvents = showAllEvents ? visibleEvents : visibleEvents.slice(0, 4)
+  const catalogEvents = showAllEvents ? visibleEvents : visibleEvents.slice(0, 6)
 
   function handleSearch(formEvent: FormEvent) {
     formEvent.preventDefault()
@@ -174,25 +174,17 @@ function EventResults() {
   )
 
   return (
-    <div className="home-shell">
+    <div className="home-shell" id="inicio">
       <SiteHeader>{discovery}</SiteHeader>
       <main className="home-main">
-        {!loading && featuredEvents.length > 0 ? (
-          <FeaturedCarousel events={featuredEvents} />
-        ) : (
-          <section className="persi-hero">
-            <div className="persi-hero__intro">
-              <h1>O próximo evento começa aqui.</h1>
-            </div>
-          </section>
-        )}
+        {!loading && featuredEvents.length > 0 && <FeaturedCarousel events={featuredEvents.slice(0, 5)} />}
 
-        <section id="event-catalog" className="events-showcase">
-          <header className="showcase-heading">
-            <h2>Catálogo de eventos</h2>
-            {visibleEvents.length > 4 && (
+        <section id="event-catalog" className="lineup">
+          <header className="lineup-heading">
+            <h2>Em alta</h2>
+            {visibleEvents.length > 6 && (
               <button type="button" onClick={() => setShowAllEvents((value) => !value)} aria-expanded={showAllEvents}>
-                <span>{showAllEvents ? "Mostrar menos" : "Ver todos os eventos"}</span>
+                <span>{showAllEvents ? "Mostrar menos" : "Ver todos"}</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d={showAllEvents ? "m6 15 6-6 6 6" : "m9 6 6 6-6 6"} />
                 </svg>
@@ -213,31 +205,29 @@ function EventResults() {
           )}
 
           {!loading && catalogEvents.length > 0 && (
-            <div className="showcase-grid">
+            <div className={showAllEvents ? "lineup-grid expanded" : "lineup-grid"}>
               {catalogEvents.map((event) => {
                 const image = getHighQualityImage(event.posterUrl)
                 const date = getDateParts(event.eventDate)
                 return (
-                  <Link key={event.id} to={`/events/${event.id}`} className="showcase-card">
+                  <Link key={event.id} to={`/events/${event.id}`} className="listing" title={event.title}>
                     {image ? (
                       <CenteredMovieImage src={image} title={event.title} />
                     ) : (
-                      <div className="showcase-card__placeholder">Persi Eventos</div>
+                      <div className="listing__placeholder">Persi Eventos</div>
                     )}
-                    <div className="showcase-card__shade" />
-                    <span className="showcase-card__date">
+
+                    <span className="listing__date">
                       <strong>{date.day}</strong>
                       <b>{date.month}</b>
                       <small>
                         {date.weekday} · {formatTime(event.eventDate)}
                       </small>
                     </span>
-                    {event.availableCapacity === 0 && <span className="showcase-card__sold">Esgotado</span>}
-                    <div className="showcase-card__copy">
-                      <span>Evento</span>
-                      <h3>{event.title}</h3>
+                    {event.availableCapacity === 0 && <span className="listing__sold">Esgotado</span>}
+                    <div className="listing__copy">
+                      <h3>{event.title.split(": ")[0]}</h3>
                       <p>{event.venue}</p>
-                      <p>{event.city}</p>
                       <div>
                         <small>A partir de</small>
                         <strong>{formatPrice(event.price)}</strong>
@@ -249,6 +239,27 @@ function EventResults() {
             </div>
           )}
 
+          <section id="proximos" className="upcoming">
+            {visibleEvents.length > 0 && (
+              <>
+                <h2>Próximos eventos</h2>
+                <div className="poster-row">
+                  {visibleEvents.map((event) => (
+                    <Link key={event.id} to={"/events/" + event.id} aria-label={event.title}>
+                      {event.posterUrl ? (
+                        <CenteredMovieImage
+                          src={getHighQualityImage(event.posterUrl) ?? event.posterUrl}
+                          title={event.title}
+                        />
+                      ) : (
+                        <span>{event.title}</span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
           {visibleEvents.length > 0 && (
             <section className="weekly-agenda">
               <header>
@@ -307,7 +318,7 @@ function EventResults() {
       <footer className="persi-footer">
         <div className="persi-footer__inner">
           <strong>
-            <img src="/favicon.svg" alt="" width="32" height="36" />
+            <img src="/ticket-p.svg" alt="" width="32" height="36" />
             Persi Eventos
           </strong>
           <small>© {new Date().getFullYear()} Persi Eventos. Todos os direitos reservados.</small>

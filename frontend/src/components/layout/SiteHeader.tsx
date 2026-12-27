@@ -45,9 +45,19 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
 
         <nav className="site-nav">
           <Link to="/events" className="site-nav__link">
-            Explorar
+            {children ? "Início" : "Explorar"}
           </Link>
           {children}
+          {children && (
+            <>
+              <a className="site-nav__link" href="#event-catalog">
+                Em alta
+              </a>
+              <a className="site-nav__link" href="#proximos">
+                Próximos eventos
+              </a>
+            </>
+          )}
           {!user && (
             <Link to="/my-tickets" className="site-nav__link">
               Meus ingressos
