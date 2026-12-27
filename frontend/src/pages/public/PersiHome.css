@@ -103,8 +103,8 @@
 }
 .popular-events__stage {
   position: relative;
-  --cover: min(330px, 26vw);
-  width: min(100%, 1120px);
+  --cover: min(330px, 24vw);
+  width: min(100%, 1400px);
   height: calc(var(--cover) * 1.5 + 48px);
   margin: 20px auto 0;
   overflow: hidden;
@@ -124,7 +124,7 @@
   border-radius: 3px;
   background: #302720;
   opacity: var(--visible);
-  transform: translateX(-50%) translateX(calc(var(--offset) * var(--cover) * 0.8)) rotateY(var(--angle))
+  transform: translateX(-50%) translateX(calc(var(--offset) * var(--cover) * 0.74)) rotateY(var(--angle))
     scale(var(--scale));
   transition:
     transform 550ms ease,
@@ -135,6 +135,7 @@
 }
 .popular-poster[aria-hidden="true"] {
   pointer-events: none;
+  transition: opacity 260ms ease;
 }
 .popular-poster.is-active {
   box-shadow: 0 8px 22px rgba(41, 28, 17, 0.2);
@@ -142,20 +143,7 @@
 .popular-poster img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-.popular-controls {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  pointer-events: none;
-}
-.popular-controls button {
-  pointer-events: auto;
-  width: 42px;
-  height: 42px;
+  object-fit: contain;
 }
 .popular-events__details {
   text-align: center;
@@ -193,15 +181,18 @@
 }
 .home-shell .showcase-card__image-frame {
   position: relative;
-  aspect-ratio: 1.6;
+  aspect-ratio: 2/3;
   background: #302720;
 }
 .home-shell .showcase-card__image-backdrop {
   display: none;
 }
 .home-shell .showcase-card__image-main {
-  object-fit: cover;
-  object-position: center 30%;
+  object-fit: contain;
+  object-position: center;
+}
+.home-shell .showcase-card:hover .showcase-card__image-main {
+  transform: none;
 }
 .home-shell .showcase-card__shade {
   display: none;
@@ -274,10 +265,6 @@
   .home-shell .showcase-grid {
     grid-template-columns: 1fr;
   }
-  .popular-controls button {
-    width: 32px;
-    height: 32px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .popular-poster {
@@ -304,15 +291,12 @@
 .home-shell .hero-locations .elite-location-picker__panel {
   max-width: calc(100vw - 36px);
 }
-.popular-controls {
-  z-index: 5;
-}
 .home-shell .showcase-card__image-frame {
   display: block;
   overflow: hidden;
 }
 .home-shell .showcase-card__placeholder {
-  aspect-ratio: 1.6;
+  aspect-ratio: 2/3;
   height: auto;
   background: #e9ded0;
 }
@@ -366,10 +350,7 @@
     display: block;
   }
   .popular-events__stage {
-    --cover: 44vw;
-  }
-  .popular-controls button {
-    background: #faf5ed;
+    --cover: 35vw;
   }
 }
 
@@ -386,9 +367,6 @@
   filter: brightness(0.75);
 }
 
-.home-shell .popular-controls button {
-  background: var(--paper);
-}
 .home-shell .hero-locations .elite-location-picker__apply {
   background: var(--accent);
 }
@@ -455,12 +433,12 @@
 }
 @media (min-width: 681px) and (max-width: 950px) {
   .popular-events__stage {
-    --cover: 30vw;
+    --cover: 24vw;
   }
 }
 @media (max-width: 680px) {
   .popular-poster {
-    transform: translateX(-50%) translateX(calc(var(--offset) * var(--cover) * 0.61)) rotateY(var(--angle))
+    transform: translateX(-50%) translateX(calc(var(--offset) * var(--cover) * 0.48)) rotateY(var(--angle))
       scale(var(--scale));
   }
 }
@@ -478,4 +456,46 @@
   padding: 0 16px !important;
   min-height: 38px !important;
   border-radius: 2px !important;
+}
+
+.persi-footer {
+  background: #211c19;
+  color: var(--paper);
+}
+.persi-footer__inner {
+  width: min(calc(100% - 64px), 1400px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 36px 0;
+}
+.persi-footer strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    700 30px Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.persi-footer small {
+  font:
+    400 14px/1.65 Arial,
+    sans-serif;
+  color: #e4d9cd;
+}
+@media (max-width: 680px) {
+  .persi-footer__inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 30px 0;
+    width: calc(100% - 32px);
+  }
+  .persi-footer small {
+    font-size: 13px;
+    text-wrap: balance;
+  }
 }

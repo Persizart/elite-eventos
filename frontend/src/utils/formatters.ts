@@ -21,3 +21,13 @@ export function getHighQualityImage(url: string | null) {
   if (!url) return null
   return url.includes("image.tmdb.org/t/p/") ? url.replace(/\/t\/p\/[^/]+\//, "/t/p/w500/") : url
 }
+
+export function posterSources(url: string | null) {
+  const base = getHighQualityImage(url)
+  if (!base?.startsWith("https://image.tmdb.org/t/p/w500/")) return undefined
+  return [
+    base + " 500w",
+    base.replace("/w500/", "/w780/") + " 780w",
+    base.replace("/w500/", "/original/") + " 1280w",
+  ].join(", ")
+}

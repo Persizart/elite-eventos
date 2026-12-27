@@ -9,7 +9,7 @@ import { SiteHeader } from "../../components/layout/SiteHeader"
 import initialEvents from "../../data/initial-events.json"
 import { getEvents } from "../../services/events.service"
 import type { EventSummary } from "../../services/events.service"
-import { formatPrice, formatTime, getHighQualityImage } from "../../utils/formatters"
+import { formatPrice, formatTime, getHighQualityImage, posterSources } from "../../utils/formatters"
 import "./Events.css"
 import "./PersiHome.css"
 
@@ -28,7 +28,15 @@ function getDateParts(value: string) {
 function CenteredMovieImage({ src, title }: { src: string; title: string }) {
   return (
     <div className="showcase-card__image-frame">
-      <img className="showcase-card__image-main" src={src} alt={title} loading="lazy" decoding="async" />
+      <img
+        className="showcase-card__image-main"
+        src={src}
+        srcSet={posterSources(src)}
+        sizes="(max-width: 680px) 95vw, (max-width: 900px) 46vw, 335px"
+        alt={title}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   )
 }
@@ -144,8 +152,6 @@ function EventResults() {
           </section>
         )}
 
-        {!loading && featuredEvents.length > 1 && <PopularEvents events={featuredEvents} />}
-
         <section id="event-catalog" className="events-showcase">
           <header className="showcase-heading">
             <h2>Catálogo de eventos</h2>
@@ -230,6 +236,8 @@ function EventResults() {
           )}
         </section>
 
+        {!loading && featuredEvents.length > 1 && <PopularEvents events={featuredEvents} />}
+
         <section className="service-promises" aria-label="Benefícios Persi Eventos">
           <article>
             <span>✓</span>
@@ -261,6 +269,15 @@ function EventResults() {
           </article>
         </section>
       </main>
+      <footer className="persi-footer">
+        <div className="persi-footer__inner">
+          <strong>
+            <img src="/favicon.svg" alt="" width="32" height="36" />
+            Persi Eventos
+          </strong>
+          <small>© {new Date().getFullYear()} Persi Eventos. Todos os direitos reservados.</small>
+        </div>
+      </footer>
     </div>
   )
 }
