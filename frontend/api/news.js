@@ -1,6 +1,4 @@
-const feed =
-  "https://ovicio.com.br/wp-json/wp/v2/posts?categories=4&per_page=28&_fields=link,title.rendered,yoast_head_json.og_image"
-
+import backup from "../scripts/news-backup.js"
 function headline(value) {
   const entities = { amp: "&", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—" }
   return value
@@ -13,30 +11,53 @@ function headline(value) {
     .trim()
 }
 
-export default async function news(_request, response) {
-  try {
-    const upstream = await fetch(feed, { signal: AbortSignal.timeout(6500) })
-    if (!upstream.ok) throw new Error("Unavailable")
-    const posts = await upstream.json()
-    const articles = []
-    for (const post of posts) {
-      const image = post?.yoast_head_json?.og_image?.[0]?.url
-      const link = post?.link
-      if (
-        !image?.startsWith("https://ovicio.com.br/wp-content/") ||
-        !link?.startsWith("https://ovicio.com.br/") ||
-        !post.title?.rendered
-      )
-        continue
-      if (articles.some((item) => item.image === image || item.link === link)) continue
-      articles.push({ title: headline(post.title.rendered), link, image })
-      if (articles.length === 24) break
-    }
-    if (!articles.length) throw new Error("Empty")
-    response.setHeader("Cache-Control", "public, max-age=60, s-maxage=900, stale-while-revalidate=3600")
-    response.status(200).json({ articles })
-  } catch {
-    response.setHeader("Cache-Control", "no-store")
-    response.status(503).json({ articles: [] })
+async function readSource(origin, category) {
+  const url =
+    origin +
+    "/wp-json/wp/v2/posts?categories=" +
+    category +
+    "&per_page=24&_fields=link,title.rendered,yoast_head_json.og_image"
+  const upstream = await fetch(url, {
+    signal: AbortSignal.timeout(4200),
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "PersiEventos/1.0 (+https://elite-eventos.vercel.app/events)",
+    },
+  })
+  if (!upstream.ok) throw new Error("HTTP " + upstream.status)
+  const posts = await upstream.json()
+  const articles = []
+  for (const post of posts) {
+    const image = post?.yoast_head_json?.og_image?.[0]?.url
+    const link = post?.link
+    if (!image?.startsWith(origin + "/wp-content/") || !link?.startsWith(origin + "/") || !post.title?.rendered)
+      continue
+    if (articles.some((item) => item.image === image || item.link === link)) continue
+    articles.push({ title: headline(post.title.rendered), link, image })
+    if (articles.length === 24) break
   }
+  if (articles.length < 7) throw new Error("Insufficient articles")
+  return articles
+}
+export default async function news(_request, response) {
+  let articles,
+    source = "O Vício"
+  try {
+    articles = await readSource("https://ovicio.com.br", 4)
+  } catch (error) {
+    console.warn("O Vício:", error.message)
+    try {
+      articles = await readSource("https://www.planocritico.com", 4029)
+      source = "Plano Crítico"
+    } catch (error) {
+      console.warn("Plano Crítico:", error.message)
+      articles = backup
+    }
+  }
+  const archived = articles === backup
+  response.setHeader(
+    "Cache-Control",
+    archived ? "public, max-age=30, s-maxage=120" : "public, max-age=60, s-maxage=900, stale-while-revalidate=3600",
+  )
+  response.status(200).json({ articles, source, archived })
 }

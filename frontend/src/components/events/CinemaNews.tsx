@@ -9,6 +9,7 @@ interface Article {
 
 export function CinemaNews() {
   const [articles, setArticles] = useState<Article[] | null>(null)
+  const [source, setSource] = useState("O Vício")
   const [attempt, retry] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -17,7 +18,10 @@ export function CinemaNews() {
         const response = await fetch("/api/news", { signal: controller.signal })
         if (!response.ok) throw new Error()
         const data = await response.json()
-        if (!controller.signal.aborted) setArticles(Array.isArray(data.articles) ? data.articles : [])
+        if (!controller.signal.aborted) {
+          setSource(data.source === "Plano Crítico" ? "Plano Crítico" : "O Vício")
+          setArticles(Array.isArray(data.articles) ? data.articles : [])
+        }
       } catch {
         if (!controller.signal.aborted) setArticles([])
       }
@@ -29,14 +33,22 @@ export function CinemaNews() {
     <section className="cinema-news" id="noticias" aria-labelledby="news-title">
       <header>
         <h2 id="news-title">
-          <a href="https://ovicio.com.br/category/filmes/" target="_blank" rel="noopener noreferrer">
+          <a
+            href={
+              source === "Plano Crítico"
+                ? "https://www.planocritico.com/category/filmes/"
+                : "https://ovicio.com.br/category/filmes/"
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Notícias{" "}
             <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
               <path d="m5 2 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.8" />
             </svg>
           </a>
         </h2>
-        <span>Fonte · O Vício</span>
+        <span>Fonte · {source}</span>
       </header>
       {articles?.length === 0 ? (
         <div className="news-error" role="status">
