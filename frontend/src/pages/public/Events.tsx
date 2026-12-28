@@ -261,7 +261,6 @@ function EventResults() {
               </>
             )}
           </section>
-          <CinemaNews />
           {visibleEvents.length > 0 && (
             <section className="weekly-agenda">
               <header>
@@ -285,6 +284,10 @@ function EventResults() {
         </section>
 
         {!loading && featuredEvents.length > 1 && <PopularEvents events={featuredEvents} />}
+
+        <div className="lineup">
+          <CinemaNews />
+        </div>
 
         <section className="service-promises" aria-label="Benefícios Persi Eventos">
           <article>
