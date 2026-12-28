@@ -56,6 +56,9 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
               <a className="site-nav__link" href="#proximos">
                 Próximos eventos
               </a>
+              <a className="site-nav__link" href="#noticias">
+                Notícias
+              </a>
             </>
           )}
           {!user && (

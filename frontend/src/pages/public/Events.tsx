@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 
 import { FeaturedCarousel } from "../../components/events/FeaturedCarousel"
+import { CinemaNews } from "../../components/events/CinemaNews"
 import { PopularEvents } from "../../components/events/PopularEvents"
 import { LocationPicker, parseEventLocation } from "../../components/events/LocationPicker"
 import { SiteHeader } from "../../components/layout/SiteHeader"
@@ -260,6 +261,7 @@ function EventResults() {
               </>
             )}
           </section>
+          <CinemaNews />
           {visibleEvents.length > 0 && (
             <section className="weekly-agenda">
               <header>
