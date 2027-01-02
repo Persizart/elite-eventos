@@ -1967,3 +1967,29 @@ main:not(:where(.home-main, .my-tickets-content)):not(.events-page):not(.tickets
     height: 140px;
   }
 }
+
+:root {
+  --persi-font: "UOLText", "UOL Text", "Archivo Variable", Arial, sans-serif;
+}
+.site-header .site-brand .site-brand__mark,
+.my-tickets-page .my-tickets-brand__mark,
+.organizer-shell .organizer-sidebar__brand > span,
+.gate-shell .gate-brand > span,
+.checkout-page .checkout-brand__mark {
+  display: block;
+  width: 35px;
+  height: 32px;
+  background: transparent url("/ticket-p.svg") center/contain no-repeat;
+  font-size: 0;
+  border-radius: 0;
+}
+.site-header .site-brand .site-brand__mark,
+.my-tickets-page .my-tickets-brand__mark {
+  background-image: url("/favicon.svg");
+}
+.site-header .site-brand__mark > span {
+  display: none;
+}
+.home-shell .site-header .site-brand .site-brand__mark {
+  background-image: url("/ticket-p.svg");
+}
