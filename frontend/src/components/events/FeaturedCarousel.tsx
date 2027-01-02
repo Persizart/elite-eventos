@@ -113,11 +113,11 @@ export function FeaturedCarousel({ events, compact = false }: { events: Featured
               key={item.id}
               src={getHighQualityImage(item.posterUrl) ?? undefined}
               srcSet={posterSources(item.posterUrl)}
-              sizes="(max-width: 760px) 300px, 465px"
+              sizes="100vw"
               alt=""
               className={i === current ? "is-active" : ""}
               loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
+              fetchPriority={i === 0 ? "high" : "low"}
               decoding="async"
             />
           ))}

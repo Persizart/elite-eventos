@@ -182,7 +182,7 @@ function EventResults() {
 
         <section id="event-catalog" className="lineup">
           <header className="lineup-heading">
-            <h2>Em alta</h2>
+            <h2>Em Alta</h2>
             {visibleEvents.length > 6 && (
               <button type="button" onClick={() => setShowAllEvents((value) => !value)} aria-expanded={showAllEvents}>
                 <span>{showAllEvents ? "Mostrar menos" : "Ver todos"}</span>
@@ -211,27 +211,32 @@ function EventResults() {
                 const image = getHighQualityImage(event.posterUrl)
                 const date = getDateParts(event.eventDate)
                 return (
-                  <Link key={event.id} to={`/events/${event.id}`} className="listing" title={event.title}>
+                  <Link
+                    key={event.id}
+                    to={`/events/${event.id}`}
+                    className="listing"
+                    title={event.title + " · " + event.venue}
+                  >
                     {image ? (
                       <CenteredMovieImage src={image} title={event.title} />
                     ) : (
                       <div className="listing__placeholder">Persi Eventos</div>
                     )}
 
-                    <span className="listing__date">
-                      <strong>{date.day}</strong>
-                      <b>{date.month}</b>
-                      <small>
-                        {date.weekday} · {formatTime(event.eventDate)}
-                      </small>
-                    </span>
                     {event.availableCapacity === 0 && <span className="listing__sold">Esgotado</span>}
                     <div className="listing__copy">
-                      <h3>{event.title.split(": ")[0]}</h3>
-                      <p>{event.venue}</p>
-                      <div>
-                        <small>A partir de</small>
-                        <strong>{formatPrice(event.price)}</strong>
+                      <span className="listing__category">
+                        {image?.startsWith("https://image.tmdb.org/") ? "Cinema" : "Evento"}
+                      </span>
+                      <h3>{event.title}</h3>
+                      <div className="listing__meta">
+                        <time dateTime={event.eventDate}>
+                          <b>
+                            {date.day} {date.month}
+                          </b>{" "}
+                          {formatTime(event.eventDate)}
+                        </time>
+                        <span aria-label={"A partir de " + formatPrice(event.price)}>{formatPrice(event.price)}</span>
                       </div>
                     </div>
                   </Link>
